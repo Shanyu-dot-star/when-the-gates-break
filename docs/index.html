@@ -6,64 +6,30 @@
   <meta name="theme-color" content="#151513">
   <meta name="description" content="An interactive adaptation of Elizabeth Gaskell's North and South. Follow the Marlborough Mills riot through three perspectives.">
   <title>When the Gates Break</title>
-  <meta name="gates-release" content="12">
+  <meta name="gates-release" content="13">
   <script>
-    // On a direct story link, start the first photograph before the story code.
+    // Fetch the first visible picture in parallel with the stylesheet and story code.
     (function () {
-      const name=({boucher:"home",margaret:"quiet-bedroom",thornton:"night-v6"})[location.hash.match(/^#story\/(boucher|margaret|thornton)(?:\/|$)/)?.[1]];
-      if(!name)return;
+      const [page, key]=location.hash.slice(1).split("/");
+      const start=({boucher:"home",margaret:"quiet-bedroom",thornton:"night-v6"})[key];
+      let picture;
+      if(!page || page==="home" || page==="overview") picture="street";
+      if(page==="prologue") picture=["silence","boucher-room","gathering"][(Number(key)||1)-1];
+      if(page==="people") picture="people-v13";
+      if(page==="story" && start) picture="novel/"+start;
+      if(!picture)return;
       const hint=document.createElement("link");
-      hint.rel="preload";hint.as="image";hint.href="assets/novel/"+name+".webp";
+      hint.rel="preload";hint.as="image";hint.fetchPriority="high";hint.href="assets/"+picture+".webp";
       document.head.append(hint);
+      if(picture==="street"){
+        const figure=hint.cloneNode();
+        figure.href="assets/street-extra.webp";figure.fetchPriority="low";
+        document.head.append(figure);
+      }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=12">
-  <link rel="stylesheet" href="immersive.css?v=12">
-  <link rel="stylesheet" href="cinematic-layout.css?v=12">
-  <link rel="stylesheet" href="scene-motion.css?v=12">
-  <link rel="stylesheet" href="margaret-explore.css?v=12">
-  <script src="content.js?v=14" defer></script>
-  <script src="thornton.js?v=12" defer></script>
-  <script src="boucher.js?v=12" defer></script>
-  <script src="margaret.js?v=12" defer></script>
-  <script src="thornton-v3.js?v=12" defer></script>
-  <script src="boucher-v3.js?v=12" defer></script>
-  <script src="margaret-v3.js?v=12" defer></script>
-  <script src="thornton-deluxe.js?v=14" defer></script>
-  <script src="boucher-deluxe.js?v=14" defer></script>
-  <script src="margaret-deluxe.js?v=14" defer></script>
-  <script src="state.js?v=14" defer></script>
-  <script src="margaret-explore.js?v=12" defer></script>
-  <script src="explore-audio.js?v=12" defer></script>
-  <script src="speaker-portraits.js?v=12" defer></script>
-  <script src="explore.js?v=12" defer></script>
-  <link rel="stylesheet" href="visual-novel.css?v=12">
-  <link rel="stylesheet" href="vn-observe.css?v=12">
-  <script src="reading-lines.js?v=12" defer></script>
-  <script src="observation-lines.js?v=12" defer></script>
-  <script src="vn-observe.js?v=12" defer></script>
-  <link rel="stylesheet" href="objects.css?v=12">
-  <script src="object-maps.js?v=14" defer></script>
-  <script src="objects.js?v=14" defer></script>
-  <script src="margaret6-room.js?v=12" defer></script>
-  <script src="visual-novel.js?v=13" defer></script>
-  <link rel="stylesheet" href="thornton2.css?v=12">
-  <link rel="stylesheet" href="thornton-cinema.css?v=12">
-  <link rel="stylesheet" href="speaker-portraits.css?v=12">
-  <link rel="stylesheet" href="milton-fonts.css?v=12">
-  <link rel="stylesheet" href="milton-map.css?v=12">
-  <link rel="stylesheet" href="record-chapters.css?v=12">
-  <link rel="stylesheet" href="record.css?v=12">
-  <script src="thornton2-data.js?v=14" defer></script>
-  <script src="thornton-cinema.js?v=12" defer></script>
-  <script src="thornton2.js?v=14" defer></script>
-  <script src="assessment-map.js?v=14" defer></script>
-  <script src="assessment-model.js?v=14" defer></script>
-  <script src="milton-map.js?v=12" defer></script>
-  <script src="record-chapters.js?v=14" defer></script>
-  <script src="record.js?v=12" defer></script>
-  <script src="record-pdf.js?v=12" defer></script>
-  <script src="app.js?v=14" defer></script>
+  <link rel="stylesheet" href="gates-0be20c64eed7.css">
+  <script src="gates-30062c80417e.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
