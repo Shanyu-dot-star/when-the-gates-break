@@ -1,0 +1,362 @@
+.explore-shell {
+  --explore-ratio: calc(16 / 9);
+  --explore-panel: 44 31 24;
+  --explore-gold: #f6d8a0;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #201711;
+  color: #fff1d9;
+}
+
+.explore-world,
+.explore-backdrop {
+  position: absolute;
+  inset: 0;
+}
+.explore-world { display: grid; place-items: center; overflow: hidden; }
+.explore-backdrop {
+  z-index: -1;
+  width: 27%;
+  height: 27%;
+  inset: -4% auto auto -4%;
+  transform-origin: 0 0;
+  background-image: var(--view-image);
+  background-position: center;
+  background-size: cover;
+  filter: blur(6px) brightness(.62);
+  transform: scale(4);
+}
+.explore-view {
+  position: relative;
+  width: min(100%, calc(100svh * var(--explore-ratio)));
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+}
+.explore-photo { display: block; width: 100%; height: 100%; object-fit: fill; }
+.explore-dark {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  visibility: hidden;
+  background: #15110f;
+  pointer-events: none;
+}
+.explore-shell[data-transition="dark"] .explore-dark { visibility: visible; }
+
+.explore-hotspot {
+  position: absolute;
+  z-index: 1;
+  top: var(--hotspot-y);
+  left: var(--hotspot-x);
+  width: var(--hotspot-w);
+  height: var(--hotspot-h);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: .2rem;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 120ms ease-out, transform 120ms ease-out;
+}
+.explore-hotspot:not(:disabled):not([aria-disabled="true"]):is(:hover,:focus-visible,.is-peek) {
+  border-color: #c9a227;
+  transform: scale(1.03);
+}
+.explore-hotspot:not(:disabled):not([aria-disabled="true"]):not(.is-peek):active {
+  transform: scale(.99);
+  transition-duration: 120ms, 80ms;
+}
+.explore-hotspot:is(:disabled,[aria-disabled="true"]),
+.explore-shell:is([data-typing="true"], [data-typing=""]) .explore-hotspot {
+  border-color: transparent;
+  transform: none;
+  pointer-events: none;
+}
+
+.explore-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 88px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgb(239 209 164 / .52);
+  border-radius: .45rem;
+  background: rgb(var(--explore-panel) / .88);
+  color: #fff1da;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform: translateY(-50%);
+  opacity: .55;
+  transition: opacity 120ms ease-out;
+}
+.explore-arrow[data-direction="left"] { left: 18px; }
+.explore-arrow[data-direction="right"] { right: 18px; }
+.explore-arrow:not(:disabled):not([aria-disabled="true"]):is(:hover,:focus-visible) {
+  opacity: .85;
+}
+.explore-arrow:not(:disabled):not([aria-disabled="true"]):active {
+  opacity: .7;
+}
+.explore-arrow:is(:disabled,[aria-disabled="true"]) { cursor: default; }
+.explore-unread {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease-out;
+}
+.explore-arrow[data-unread] .explore-unread { opacity: 1; }
+.explore-unread::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: 50%;
+  background: #c9a227;
+  opacity: .85;
+  animation: explore-unread 1.8s ease-in-out infinite;
+}
+@keyframes explore-unread {
+  0%, 100% { opacity: .35; }
+  50% { opacity: .85; }
+}
+
+.explore-controls {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: .45rem .75rem;
+  padding: max(1rem, env(safe-area-inset-top)) clamp(.8rem, 3vw, 2.5rem) .55rem;
+  pointer-events: none;
+}
+.explore-controls > * { pointer-events: auto; }
+.explore-controls > div { display: flex; flex-wrap: wrap; align-items: start; gap: .45rem; }
+.explore-controls:has(.explore-scene-name) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.explore-controls .explore-scene-name {
+  display: block;
+  justify-self: center;
+  min-width: 0;
+  padding: .3rem .65rem .35rem;
+  border-radius: .3rem;
+  background: rgb(var(--explore-panel) / .67);
+  text-align: center;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.explore-scene-name > p {
+  color: var(--explore-gold);
+  font: 650 clamp(.63rem, 1.2vw, .82rem)/1.25 var(--sans, sans-serif);
+}
+.explore-scene-name > h1 {
+  margin-top: .2rem;
+  font: 500 clamp(.83rem, 1.6vw, 1.3rem)/1.15 var(--serif, serif);
+}
+.explore-controls :is(a, button, summary) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid rgb(239 209 164 / .5);
+  border-radius: .35rem;
+  background: rgb(var(--explore-panel) / .82);
+  color: #fff0d7;
+  font: 600 .88rem/1.3 var(--sans, sans-serif);
+  text-decoration: none;
+  cursor: pointer;
+}
+.explore-controls :is(a, button, summary):hover { border-color: var(--explore-gold); }
+.explore-settings { position: relative; }
+.explore-settings > summary { list-style: none; }
+.explore-settings > summary::-webkit-details-marker { display: none; }
+.explore-settings > :not(summary) {
+  width: min(20rem, calc(100vw - 2.25rem));
+  margin-top: .4rem;
+  padding: .7rem;
+  border: 1px solid rgb(239 209 164 / .48);
+  border-radius: .35rem;
+  background: rgb(var(--explore-panel) / .96);
+  color: #fff0d7;
+  font: 400 .9rem/1.45 var(--sans, sans-serif);
+}
+.explore-settings > :nth-child(2):last-child {
+  position: absolute;
+  inset-inline-end: 0;
+}
+.explore-settings label {
+  display: flex;
+  align-items: start;
+  gap: .45rem;
+  margin-bottom: .55rem;
+}
+.explore-settings select {
+  max-width: 100%;
+  padding: .2rem .3rem;
+  border: 1px solid rgb(239 209 164 / .5);
+  border-radius: .2rem;
+  background: rgb(var(--explore-panel));
+  color: #fff0d7;
+  font: inherit;
+}
+.explore-settings a { min-height: 34px; }
+.explore-instructions { margin: .35rem 0; color: #ead7b9; }
+
+.explore-dialogue {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 0;
+  width: 100%;
+  max-height: min(45svh, calc(50svh - 49px));
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-top: 1px solid rgb(232 192 136 / .42);
+  border-radius: 0;
+  background: rgb(var(--explore-panel) / .9);
+
+  color: #fff0d9;
+}
+.explore-dialogue-copy {
+  width: min(100% - clamp(1.65rem, 8vw, 10rem), 58rem);
+  margin-inline: auto;
+  padding-block: clamp(.8rem, 2.5vh, 1.6rem) max(1.1rem, env(safe-area-inset-bottom));
+  font: 400 clamp(1.03rem, 1.75vw, 1.42rem)/1.49 "Times New Roman", serif;
+}
+.explore-dialogue-copy h1,
+.explore-dialogue-copy h2 {
+  margin: 0 0 .25rem;
+  font: 600 clamp(1rem, 1.6vw, 1.26rem)/1.35 "Times New Roman", serif;
+  color: var(--explore-gold);
+}
+.explore-dialogue-copy .explore-speaker {
+  margin: 0 0 .3rem;
+  color: var(--explore-gold);
+  font: 700 .83rem/1.3 var(--sans, sans-serif);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.explore-dialogue-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .55rem;
+}
+.explore-line-kind {
+  color: #e8c999;
+  font: 500 .77rem/1.3 var(--sans, sans-serif);
+}
+.explore-dialogue-copy p + p { margin-top: .45rem; }
+.explore-dialogue-copy :is(.explore-text, .explore-dialogue-text) { min-height: 1.49em; }
+.explore-live {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.explore-dialogue-copy .explore-options,
+.explore-dialogue-copy .explore-actions,
+.explore-dialogue-copy .explore-dialogue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .45rem .6rem;
+  margin-top: .6rem;
+}
+.explore-dialogue-actions .explore-instructions {
+  align-self: center;
+  margin-inline-end: auto;
+  font: 400 clamp(.77rem, 1.2vw, .92rem)/1.35 var(--sans, sans-serif);
+}
+.explore-dialogue-actions .explore-instructions:empty { display: none; }
+.explore-dialogue-copy :is(button, a) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .72rem;
+  border: 1px solid rgb(239 209 164 / .6);
+  border-radius: .3rem;
+  background: rgb(255 239 211 / .08);
+  color: #fff1d9;
+  font: 650 .9rem/1.35 var(--sans, sans-serif);
+  text-decoration: none;
+  cursor: pointer;
+}
+.explore-dialogue-copy :is(button, a):hover:not(:disabled) {
+  border-color: var(--explore-gold);
+  background: rgb(255 239 211 / .14);
+}
+.explore-dialogue-copy button:disabled { opacity: .5; cursor: default; }
+.explore-dialogue-copy .explore-primary {
+  border-color: #f6d8a0;
+  background: #f6d8a0;
+  color: #302015;
+}
+.explore-dialogue-copy .explore-primary:hover:not(:disabled) { background: #ffe8bc; }
+@media (max-width: 480px) {
+  .explore-controls { gap: .35rem; }
+  .explore-controls > div { gap: .35rem; }
+  .explore-controls :is(a, button, summary) { padding-inline: .52rem; font-size: .77rem; }
+  .explore-dialogue-copy { line-height: 1.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explore-shell *, .explore-shell *::after { transition: none !important; animation: none !important; }
+  .explore-shell .explore-hotspot { transform: none !important; }
+}
+
+/* Legacy Margaret exploration uses the interactive illustration between lines. */
+.explore-controls:has(.explore-scene-name){grid-template-columns:auto minmax(0,1fr) auto auto}
+.explore-shell[data-typing] .explore-world{visibility:hidden}
+.explore-shell[data-typing]{background:#211c15 var(--reading-view) center/cover no-repeat}
+.explore-shell .explore-portrait{
+  position:absolute;pointer-events:none;top:12svh;right:9vw;width:auto;height:89svh;
+  max-width:82vw;object-position:top;object-fit:contain;z-index:2
+}
+@media(max-width:600px){
+  .explore-controls:has(.explore-scene-name){grid-template-columns:1fr auto auto}
+  .explore-controls a:first-child{justify-self:start}
+  .explore-controls .explore-scene-name{grid-row:2;grid-column:1/-1;justify-self:start;max-width:64vw}
+  .explore-shell .explore-portrait{right:1vw;top:20svh}
+}
+
+.explore-dialogue-copy.has-gates-avatar {
+  position:relative;
+  --avatar-size:clamp(45px,min(11.5vw,9svh),87px);
+  --avatar-top:clamp(.8rem, 2.5vh, 1.6rem);
+  padding-left:calc(var(--avatar-size) + 14px);
+}
+.explore-dialogue-copy [hidden] {display:none}
+
+/* Reserve the complete line so typing does not move the controls. */
+.explore-dialogue-text[data-line] {display:grid}
+.explore-dialogue-text[data-line]::before {content:attr(data-line);visibility:hidden;grid-area:1/1}
+.explore-dialogue-text[data-line] span {grid-area:1/1}

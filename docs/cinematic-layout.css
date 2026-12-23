@@ -1,0 +1,139 @@
+.film-home .film-layer {
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(6.8rem, 13vh, 9rem) clamp(3rem, 8vh, 5rem);
+}
+.film-home .film-card { text-align: center; }
+.film-home h1,
+.film-home .film-text { margin-inline: auto; }
+.film-home .actions { justify-content: center; }
+
+.film-story {
+  --dialogue-inset: clamp(.75rem, 3vw, 2.75rem);
+  --actor-width: clamp(7rem, 16vw, 15.5rem);
+  --actor-clearance: 0rem;
+  --dialogue-font: normal clamp(1rem, 1.4vw, 1.22rem)/1.45 "Times New Roman", serif;
+}
+.film-story .film-layer {
+  align-items: flex-end;
+  justify-content: center;
+  padding: clamp(4rem, 18svh, 11rem) 0 0;
+}
+.film-story .film-card {
+  width: 100%;
+  padding-block: clamp(1rem, 3vh, 1.9rem) max(1.2rem, calc(env(safe-area-inset-bottom) + .75rem));
+  padding-inline: var(--dialogue-inset);
+}
+.film-story .film-card::before,
+.film-story[data-phase="choices"] .film-card::before {
+  inset: 0;
+  border-radius: 0;
+  background: rgb(var(--film-tone) / .87);
+  backdrop-filter: blur(9px);
+  mask-image: linear-gradient(to bottom, transparent, #000 1.05rem);
+}
+.film-story .film-copy {
+  width: min(100%, 65rem);
+  max-width: calc(100% - var(--actor-clearance) * 2);
+  margin-inline: auto;
+  padding: 0;
+}
+.film-story .film-character { margin-bottom: .45rem; }
+.film-story .film-text,
+.film-story .film-bio,
+.film-story .film-extra > p,
+.film-story .observation-list p,
+.film-story .source-quote blockquote { font: var(--dialogue-font); }
+.film-story .film-bio { margin-bottom: .35rem; }
+.film-story .film-copy .film-question {
+  max-width: 44ch;
+  margin: 0 auto .65rem;
+  font-size: clamp(1.34rem, 2.65vw, 2.45rem);
+  line-height: 1.13;
+  letter-spacing: -.025em;
+}
+.film-story .film-onward { margin-top: .65rem; }
+.film-story .actions { justify-content: center; }
+
+.film-story .film-options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: min(100%, 62rem);
+  align-items: stretch;
+  gap: clamp(.4rem, 1.15vw, .9rem);
+  margin: 0 auto;
+}
+.film-story .film-options:has(> :only-child) { max-width: 28rem; }
+.film-story .film-options:has(> :nth-child(2):last-child) { max-width: 43rem; }
+.film-story .film-option {
+  position: relative;
+  justify-content: center;
+  gap: 0;
+  min-height: 44px;
+  padding: .75rem clamp(.65rem, 2.1vw, 2rem);
+  text-align: center;
+  font-size: clamp(.83rem, 1.35vw, 1rem);
+  overflow-wrap: anywhere;
+}
+.film-story .film-option .arrow {
+  position: absolute;
+  inset-inline-end: clamp(.4rem, 1vw, .9rem);
+  pointer-events: none;
+}
+
+.film-story:has(.film-actor) { --actor-clearance: calc(var(--actor-width) + .7rem); }
+.film-actor {
+  position: absolute;
+  inset: auto auto 0 0;
+  z-index: 0;
+  width: var(--actor-width);
+  height: clamp(12rem, 38svh, 25rem);
+  margin: 0;
+  pointer-events: none;
+}
+.film-story[data-actor-side="left"] .film-actor { inset-inline-start: var(--dialogue-inset); }
+.film-story[data-actor-side="right"] .film-actor {
+  inset-inline-start: auto;
+  inset-inline-end: var(--dialogue-inset);
+}
+.film-actor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.film-story[data-phase="choices"] { --actor-clearance: 0rem; }
+.film-story[data-phase="choices"] .film-actor { display: none; }
+
+@media (max-width: 960px) {
+  .film-story:has(.film-actor) { --actor-width: clamp(5.5rem, 14vw, 8rem); }
+  .film-story .film-option .arrow { display: none; }
+}
+@media (max-width: 730px) {
+  .film-story:has(.film-actor) {
+    --actor-width: clamp(4.8rem, 21vw, 7rem);
+    --actor-clearance: 0rem;
+  }
+  .film-actor {
+    bottom: calc(100% - .5rem);
+    height: clamp(6.8rem, 23svh, 10.7rem);
+  }
+  .film-story[data-art="boucher-room"][data-actor-side] .film-actor {
+    inset-inline-start: auto;
+    inset-inline-end: var(--dialogue-inset);
+  }
+  .film-story .film-card {
+    padding-top: .9rem;
+  }
+  .film-story .film-option {
+    padding: .56rem clamp(.3rem, 1.1vw, .65rem);
+  }
+}
+@media (max-width: 430px) {
+  .film-story .film-options:has(> :nth-child(5)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,337 @@
+/* First-person scenes use one composited art layer per direction. Motion moves
+   transforms or opacity. The rendering loop only updates the text node. */
+.jt2 {
+  --ink:#f8efdc;--gold:#ebcd93;--brown:#322618;--line:#dbba8073;
+  --pad:clamp(18px,4vw,80px);--tool:clamp(13px,1.05vw,19px);
+  --frame:clamp(18px,6vw,120px);--edge:max(16px,3dvh,env(safe-area-inset-top));
+  position:fixed;inset:0;z-index:90;width:100%;height:100vh;height:100dvh;
+  overflow:hidden;isolation:isolate;color:var(--ink);background:#171611;outline:none;
+  font:normal 1rem/1.37 "Times New Roman",Times,serif;touch-action:manipulation;
+  user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.jt2 [hidden]{display:none!important}
+.jt2 :is(button,a){cursor:pointer;text-decoration:none;color:inherit;box-sizing:border-box}
+.jt2 :is(button,a):focus-visible {outline:2px solid #ffdc8b;outline-offset:2px}
+.jt2 :is(.jt-rail,.jt-plate,.jt-art,.jt-shade,.jt-flash){position:absolute;inset:0}
+.jt2 .jt-plate{isolation:isolate;overflow:hidden}
+.jt2 .jt-plate[data-matte]::before{content:"";position:absolute;inset:-4%;background:var(--image) var(--xy) / var(--size) no-repeat;filter:blur(16px) brightness(.42);opacity:.8}
+.jt2 .jt-inner{position:absolute;overflow:hidden;isolation:isolate}
+.jt-art{background:var(--image) var(--xy) / var(--size) no-repeat}
+.jt-shade{background:linear-gradient(180deg,#050b1191,transparent 17%,transparent 62%,#0f0a04a1);pointer-events:none}
+.jt2[data-room] .jt-shade{background:linear-gradient(180deg,#050b1191,transparent 17%,transparent 82%,#0f0a0478)}
+.jt2 .jt-flash{pointer-events:none;z-index:12}
+.jt2.jt-out .jt-flash{background:#11100f;animation:jt-in .32s both}
+.jt2 .jt-top,.jt2 .jt-tools{position:absolute;left:var(--pad);right:var(--pad);top:var(--edge);display:flex;align-items:center;gap:.5em;font:600 var(--tool)/1.25 var(--sans,"Segoe UI",sans-serif);pointer-events:none;z-index:5}
+.jt2 .jt-tools{top:auto;bottom:max(12px,2.4dvh,env(safe-area-inset-bottom));justify-content:flex-end;left:var(--frame);right:var(--frame)}
+.jt2 :is(.jt-top,.jt-tools,.jt-goal)>:is(a,button),.jt2 .jt-arrow {
+  pointer-events:auto;background:rgb(19 21 22/.83);border:1px solid var(--line);border-radius:7px;
+  display:inline-flex;align-items:center;justify-content:center;padding:.65em 1em;color:#ffe7bc;min-height:42px;gap:.49em
+}
+.jt2 .jt-top a:first-child{margin-right:auto}
+.jt2 .jt-tools button{min-height:34px;padding:.4em .9em}
+.jt2 :is(.jt-top,.jt-tools,.jt-goal)>:is(a,button):hover {border-color:#f5d18d}
+.jt2 .jt-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);width:44px;height:88px;padding:0;left:18px;
+  font:46px/.8 Georgia;color:#fae8c3;opacity:.55;transition:opacity .12s ease-out;z-index:4
+}
+.jt2 .jt-arrow[data-action=right]{left:auto;right:18px}
+.jt2 .jt-arrow:hover{opacity:.85}
+.jt2 .jt-arrow:active{opacity:.7}
+.jt2 .jt-arrow:disabled{cursor:default}
+.jt-arrow.unread:after{content:"";position:absolute;bottom:6px;left:50%;margin-left:-3px;width:6px;height:6px;background:#c9a227;border-radius:50%;animation:jt-breathe 1.8s ease-in-out infinite}
+.jt2 .jt-goal{position:absolute;bottom:max(18px,4.8dvh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;width:max-content;max-width:90vw;gap:.75em;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.jt2 .jt-goal button[data-action=aim],.jt2 .jt-open-study {
+  font:600 clamp(17px,1.42vw,26px)/1.22 "EB Garamond",Georgia,serif;
+  padding:.65em 1.15em;border-radius:8px;border:1px solid #f0cc8f;background:#e9cb91;color:#26190c;
+  box-shadow:0 2px 8px #190b0366;min-height:46px
+}
+.jt2 .jt-goal [data-action=aim]::after{content:"→";font:400 1em Georgia}
+.jt2 .jt-goal button[data-action=aim]:hover,.jt2 .jt-open-study:hover{background:#f5deaf;color:#23180f}
+.jt2 .jt-open-study{position:absolute;bottom:4dvh;left:50%;transform:translateX(-50%);white-space:nowrap}
+.jt2 .jt-aside {
+  position:absolute;bottom:17%;right:18%;z-index:3;display:flex;align-items:center;gap:9px;
+  padding:5px 14px 5px 5px;background:#1b1712ec;border:1px solid var(--gold);border-radius:2em;
+  font:600 var(--tool)/1.3 var(--sans,sans-serif);color:#f9e4bf
+}
+.jt2 .jt-aside img{width:42px;height:42px;object-fit:cover;object-position:top;border:1px solid var(--gold);background:#695745;border-radius:50%}
+.jt2 .jt-aside:hover{background:#493323}
+.jt2 .jt-strip::after {content:" ↩";color:var(--gold)}
+
+.jt2 .jt-goal button{font:600 var(--tool)/1.25 var(--sans,sans-serif)}
+.jt2 .jt-goal button[aria-pressed=true]{border-color:var(--gold)}
+.jt2 .jt-hits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.jt2 .jt-hits polygon{cursor:pointer;pointer-events:fill;outline:0;stroke:transparent;fill:transparent;stroke-width:1px;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+  transform-box:fill-box;transform-origin:center;transition:transform .12s ease-out,stroke .12s ease-out}
+.jt2 .jt-rail[inert] .jt-hits polygon{pointer-events:none}
+.jt2 .jt-hits polygon:is(:hover,:focus-visible),.jt2[data-hints] .jt-hits polygon,.jt2.jt-peek[data-room] .jt-hits polygon{stroke:#c9a227}
+.jt2 .jt-hits polygon:is(:hover,:focus-visible){transform:scale(1.03)}
+.jt2 .jt-hits polygon:active{transform:scale(.99);transition-duration:80ms}
+.jt2 .jt-caption {
+  position:absolute;left:50%;bottom:18%;width:min(82vw,55rem);transform:translateX(-50%);
+  margin:0;text-align:center;text-wrap:pretty;font-size:clamp(21px,1.9vw,38px);
+  line-height:1.43;color:#f1e6cf;text-shadow:0 2px 5px #0b0905,0 1px 20px #0f0c09
+}
+.jt2 .jt-speech,.jt2 .jt-strip {
+  position:absolute;bottom:max(65px,10dvh);left:var(--frame);right:var(--frame);padding:clamp(26px,4dvh,50px) clamp(20px,3vw,68px) 1em;
+  min-height:clamp(135px,21dvh,245px);background:linear-gradient(104deg,#11181aec,#221f1ce6);border:1px solid var(--line);
+  border-radius:14px;color:var(--ink);font-size:clamp(21px,min(2vw,3.5dvh),42px);cursor:pointer;
+}
+.jt2[data-peek] :is(.jt-speech,.jt-speaker),.jt2[data-peek] .jt-tools button:not([data-action=peek]){display:none}
+.jt2[data-peek] .jt-hits polygon{stroke:#e9c58e}
+.jt2 .jt-speech .jt-name{
+  position:absolute;top:0;left:clamp(16px,2.4vw,55px);transform:translateY(-50%);padding:.45em 1.4em .48em;
+  color:#fff0d1;border:1px solid var(--line);border-radius:6px;background:#26364e;
+  font:600 clamp(15px,1.23vw,26px)/1.3 var(--sans,"Segoe UI",sans-serif)
+}
+.jt2 .jt-speech[data-speaker=narrator] .jt-name {background:#352f27}
+.jt2 .jt-speech p{margin:0;color:inherit;font:inherit;line-height:1.38;max-height:50dvh;overflow-y:auto;overflow-wrap:anywhere}
+.jt2 .jt-speech[data-speaker=inner] p{font-style:italic;color:#f4deb1}
+.jt2 .jt-next{position:absolute;bottom:.14em;right:.2em;color:var(--gold);font-size:.72em;border:0;background:transparent;width:2.2em;height:1.75em}
+.jt2[data-typing] .jt-next{visibility:hidden}
+.jt2 .jt-strip{
+  left:8vw;right:8vw;min-height:0;padding:.75em 1em;border-radius:6px;
+  font-size:clamp(17px,1.34vw,27px);text-align:center;bottom:6dvh;
+}
+.jt-live{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.jt2 .jt-choices {
+  position:absolute;left:max(var(--frame),74px);right:max(var(--frame),74px);
+  bottom:clamp(26px,9dvh,100px);max-height:calc(100dvh - max(100px,18dvh));
+  overflow-y:auto;padding:clamp(18px,2.1vw,42px);border:1px solid var(--line);
+  border-radius:14px;background:#15191bed;text-align:center;animation:jt-in .2s ease-out both
+}
+.jt2 .jt-choices h2{font:normal clamp(24px,2.7vw,52px)/1.12 "Times New Roman",serif;color:var(--ink);letter-spacing:-.02em;margin:0 0 .65em;text-wrap:balance}
+.jt2 .jt-choices>div{display:flex;gap:1.2vw;justify-content:center}
+.jt2 .jt-choices button{
+  flex:1;max-width:42rem;padding:.95em 1.15em;background:#2a2824;border:1px solid #a88b5c;
+  border-radius:7px;line-height:1.3;font-size:clamp(17px,1.42vw,30px);text-align:center
+}
+.jt2 .jt-choices button:hover{background:#3a3024;border-color:#eed3a2}
+.jt2 .jt-choices strong{display:block;color:#f9ddb0;font-size:1.16em;font-weight:500}
+.jt2 .jt-choices button span{display:block;color:#ece4d8;margin-top:.35em}
+.jt2[data-action=remember] .jt-shade{background:#121721b0}
+.jt2[data-scene=T00S] .jt-plate:is([data-art=door],[data-art=shelf]) .jt-art{filter:saturate(.45) brightness(1.37)}
+.jt2[data-scene=T01] .jt-plate[data-art=door] .jt-art,.jt2[data-scene=T00] .jt-plate[data-art=door] .jt-art{filter:brightness(.54) sepia(.25)}
+.jt2[data-scene=T03] .jt-plate[data-art=door] .jt-inner{transform-origin:65% 48%;transform:scale(1.37)}
+.jt2 .jt-plate[data-art=exterior] .jt-inner{animation:jt-push 9s linear both;transform-origin:37% 37%}
+.jt2 .jt-plate[data-art=exterior] .jt-inner i{position:absolute;pointer-events:none}
+.jt-glow,.jt-flame {background:radial-gradient(closest-side,#ffc86e6b,transparent);animation:jt-breathe 1.6s ease-in-out infinite}
+.jt2 .jt-glow {width:22%;left:19%;top:18%;height:41%}
+.jt2 .jt-moon{left:60%;top:-4%;height:31%;width:20%;background:radial-gradient(closest-side,#f6f6db52,transparent);animation:jt-moon 9s linear both}
+.jt2 .jt-fog,.jt2 .jt-clouds{inset:77% -10% -12%;background:radial-gradient(58% 40%,#c6d5d233,transparent);animation:jt-cloud 9s linear both}
+.jt2 .jt-clouds{inset:-23% -10% 69%;opacity:.65}
+.jt2.jt-skipped .jt-plate .jt-inner,.jt2.jt-skipped .jt-plate .jt-inner i{animation-play-state:paused}
+.jt2.jt-skipped .jt-plate .jt-inner .jt-glow{animation:jt-in 1.2s linear both}
+.jt2 .jt-flame{position:absolute;left:4.3%;top:23%;width:22%;height:38%}
+.jt2 .jt-bill{position:absolute;left:54%;top:57%;width:20%;height:23%;perspective:700px;transform:skewX(14deg)}
+.jt2 .jt-bill i{display:block;width:100%;height:100%;transform-origin:left;background:linear-gradient(84deg,#ae8864,#d1ad82 50%,#b49572 52%,#dfbb91 56%,#c3996b);box-shadow:2px 3px 9px #1c110e69;transform-style:preserve-3d;position:relative}
+.jt2 .jt-bill svg{width:100%;height:100%;opacity:.83;backface-visibility:hidden}
+.jt2 .jt-bill i:after{content:"";position:absolute;inset:0;background:#dcc6a8;backface-visibility:hidden;transform:rotateY(180deg)}
+.jt2[data-action=bill] .jt-bill i{animation:jt-bill 1.6s ease-in-out both;transform-style:preserve-3d}
+.jt2 .jt-envelope{position:absolute;left:31%;top:50%;width:36%;height:36%;background:#d1b792;box-shadow:0 3px 12px #230f0473}
+.jt-envelope:before{content:"";position:absolute;inset:0 0 41%;background:#e0cfb2;clip-path:polygon(0 0,50% 100%,100% 0)}
+.jt-envelope i{position:absolute;border-radius:50%;width:16%;aspect-ratio:1;top:46%;left:42%;background:#6e231c;border:.3vw double #993a24;box-shadow:inset 1px 1px 2px #d57a4e,2px 2px 3px #46180f69}
+:is(.jt2,.jt-broken-pane) .jt-crack{position:absolute;left:10%;width:30%;height:64%;top:0;opacity:.68}
+:is(.jt2,.jt-broken-pane) .jt-crack path:first-child{stroke-width:.42}
+:is(.jt2,.jt-broken-pane) .jt-pebble{position:absolute;left:32%;top:78%;width:7%;height:6%;background:linear-gradient(145deg,#a29383,#483f34 56%,#302e2c);clip-path:polygon(4% 33%,35% 0,82% 16%,100% 71%,48% 98%,0 77%)}
+.jt2[data-action=glass] .jt-inner{animation:jt-glass 1.2s linear both;transform-origin:23% 39%}
+.jt2[data-action=glass] .jt-pebble{left:23%;top:39%;animation:jt-stone 1.2s ease-out both}
+.jt2[data-action=glass] .jt-shard{position:absolute;left:23%;top:39%;width:1.6%;height:6%;background:linear-gradient(24deg,#69838c54 51%,#f1f9f9c8);clip-path:polygon(20% 100%,0 20%,100% 0);animation:jt-shard 1.2s ease-out both}
+.jt2[data-action=glass] .jt-light{position:absolute;top:0;left:23%;width:49%;height:100%;background:linear-gradient(60deg,transparent 42%,#f4f7fc56 46%,transparent 57%);animation:jt-out 1.2s ease-in both}
+.jt2 .jt-drops{position:absolute;left:51%;bottom:5%;width:.9%;height:.65%;border-radius:50%;background:#55150e;box-shadow:9px 7px #4e1f17,-34px -9px #471a11}
+.jt2 .jt-damage{position:absolute;left:60%;top:37%;width:12%;height:19%;clip-path:polygon(31% 0,51% 33%,23% 47%,100% 67%,32% 52%,54% 100%,0 48%,46% 36%);background:#c3a779}
+@keyframes jt-breathe{0%,100%{opacity:.35}50%{opacity:.85}}
+@keyframes jt-push{to{transform:translateY(-.7%) scale(1.06)}}
+@keyframes jt-cloud{from{transform:translateX(-4%)}to{transform:translateX(5%)}}
+@keyframes jt-moon{0%{opacity:.85}38%{opacity:.15}75%{opacity:.45}100%{opacity:.5}}
+@keyframes jt-in{from{opacity:0}to{opacity:1}}
+@keyframes jt-out{from{opacity:1}to{opacity:.15}}
+@keyframes jt-bill{0%,100%{transform:rotateY(0)}42%,58%{transform:rotateY(-176deg)}}
+@keyframes jt-glass{0%,33%{transform:scale(2.4)}to{transform:scale(2.58)}}
+@keyframes jt-shard{from{transform:rotate(calc(var(--i)*25deg))}to{transform:translate(var(--x),var(--y)) rotate(calc(var(--i)*29deg))}}
+@keyframes jt-stone{from{transform:translate(110%,-160%) scale(.38)}15%{transform:scale(.52)}to{transform:translate(-48%,41%) scale(.81)}}
+@media(max-aspect-ratio:4/5){
+  .jt2 .jt-plate[data-matte] .jt-art {
+    mask-image:linear-gradient(transparent,#000 11% 87%,transparent)
+  }
+  .jt2 .jt-caption{bottom:15%;font-size:clamp(17px,5vw,26px)}
+  .jt2 .jt-goal{flex-direction:column;gap:.65em;bottom:8%}
+  .jt2 .jt-speech,.jt2 .jt-strip{bottom:max(63px,9dvh);font-size:clamp(18px,4.7vw,27px);padding:1.35em 1.1em 1.1em}
+  .jt2 .jt-strip{padding:.8em 1em;font-size:clamp(16px,4vw,23px)}
+  .jt2 .jt-choices{left:4vw;right:4vw;bottom:4dvh;max-height:calc(100dvh - 103px);padding:1em}
+  .jt2 .jt-choices>div{flex-direction:column;gap:.55em}
+  .jt2 .jt-choices button{padding:.65em .95em}
+  .jt2 .jt-choices h2{font-size:clamp(22px,5.5vw,32px)}
+  .jt2 .jt-arrow{top:28%;left:8px;width:37px;height:68px}
+  .jt2 .jt-arrow[data-action=right]{right:8px}
+}
+@media(max-width:660px){
+  .jt2{--pad:10px;--tool:12px;--frame:4vw}
+  .jt2 .jt-top{gap:.35em}
+  .jt2 .jt-top>:is(button,a){padding:.55em .62em}
+}
+@media(max-width:374px){.jt2 .jt-top a:first-child span{display:none}.jt2 .jt-top a:first-child{font-size:19px}}
+@media(max-height:540px) and (orientation:landscape){
+  .jt2{--edge:8px;--frame:9vw}
+  .jt2 .jt-top>:is(button,a),.jt2 .jt-tools button{min-height:31px;padding:.38em .7em}
+  .jt2 .jt-speech,.jt2 .jt-strip{font-size:17px;min-height:0;padding:21px 19px 16px;bottom:51px}
+  .jt2 .jt-speech p{line-height:1.24}
+  .jt2 .jt-speech .jt-name{font-size:13px}
+  .jt2 .jt-choices{padding:14px;bottom:14px;max-height:calc(100dvh - 71px)}
+  .jt2 .jt-choices h2{font-size:22px}
+  .jt2 .jt-choices button{font-size:15px;padding:.75em .57em}
+  .jt2 .jt-tools{bottom:9px}
+  .jt2 .jt-arrow{left:10px;width:38px;height:69px}
+  .jt2 .jt-arrow[data-action=right]{right:10px}
+  .jt2 .jt-goal{bottom:3%}
+}
+@media(prefers-reduced-motion:reduce){
+  .jt2 *,.jt2 *::after,.jt2 *::before{animation:none!important;transition:none!important}
+}
+/* Room figures are anchored in the uncropped illustration, on top of the scenery hotspots. */
+.jt2 .jt-person,.jt2 .jt-protect{
+  position:absolute;z-index:2;bottom:9%;translate:-50% 0;width:auto;max-width:none;
+  margin:0;padding:0;border:0;background:transparent;pointer-events:none;filter:drop-shadow(2px 4px 4px #160e0c69)
+}
+.jt-person::before{content:"";position:absolute;inset:auto 6% 0;height:4%;border-radius:50%;background:#100b0894;filter:blur(5px);z-index:-1}
+.jt-person img{display:block;width:auto;height:100%;max-width:none;pointer-events:none}
+.jt2 .jt-person[data-object]{pointer-events:auto;transform-origin:bottom;transition:filter .15s,transform .15s}
+.jt2 .jt-person[data-object]:is(:hover,:focus-visible),.jt2:is([data-hints],.jt-peek) .jt-person[data-object]{
+  filter:drop-shadow(1px 0 #edbe69) drop-shadow(-1px 0 #edbe69) drop-shadow(0 -1px #edbe69) drop-shadow(0 0 7px #efae4b6b)
+}
+.jt2 .jt-person[data-object]:hover{transform:scale(1.02)}
+.jt2 .jt-plate[data-art=studyDoor] .jt-person{filter:sepia(.2) brightness(.86) drop-shadow(2px 5px 5px #231009aa)}
+.jt2 .jt-person[data-pose=cower]{left:32%!important;bottom:26%;height:47%!important}
+.jt2 .jt-person[data-pose=collapse]{left:36%!important;bottom:24%;height:53%!important}
+.jt2 .jt-sofa-arm{position:absolute;z-index:3;inset:0;background:var(--image) center/100% 100%;pointer-events:none;
+  clip-path:polygon(5.5% 65%,7% 60%,10% 60%,13% 63%,13% 88%,58% 88%,58% 63%,62% 59%,66% 61%,66% 76%,64% 88%,8% 88%)}
+.jt2 .jt-protect{height:76%;bottom:-2%;left:58%;animation:jt-rush .36s ease-out both}
+.jt2 .jt-protect[data-down=true]{height:78%;bottom:-4%;left:52%;animation:jt-catch 1.25s ease-out both}
+@keyframes jt-catch{
+  0%{transform:translate(4%,-5%) rotate(-4deg);opacity:.25}
+  28%,78%{transform:translate(0,0);opacity:1}
+  100%{transform:translateY(3%);opacity:0}
+}
+.jt2[data-action=faint] .jt-person{animation:jt-fall .32s ease-out}
+.jt2[data-action=pound] .jt-inner,.jt2[data-action=burst] .jt-inner{animation:jt-pounding .45s ease-out}
+.jt2[data-action=steps] .jt-inner,.jt2[data-action=open] .jt-art{animation:jt-forward .75s ease-out}
+.jt2[data-scene=T04]:not([data-cinema]) .jt-inner{animation:jt-stand 7s ease-in-out infinite}
+.jt2 .jt-instruction,.jt2 .jt-sleep{
+  position:absolute;left:50%;top:48%;z-index:3;transform:translate(-50%,-50%);width:max-content;max-width:82vw;
+  color:#ffebc3;background:#1e1913ed;border:1px solid #dcaf71;box-shadow:0 8px 32px #19110782;
+  padding:.8em 1.7em;border-radius:8px;font:normal clamp(21px,2.1vw,38px)/1.3 Georgia,serif;
+  text-align:center;margin:0;animation:jt-in .3s both
+}
+.jt2 .jt-sleep:hover{background:#513924;color:white}
+.jt2 .jt-instruction{pointer-events:none;font-size:clamp(16px,min(1.6vw,3.2dvh),26px);padding:.5em 1em;top:56%}
+.jt2.jt-returning .jt-rail{animation:jt-out .7s both}
+.jt2[data-action=lamp] .jt-inner{transform-origin:15.3% 42%;transform:var(--center);animation:jt-focus 1.4s ease-in-out both}
+.jt2[data-action=lamp] .jt-rail{filter:brightness(calc(1 - var(--pressure,0)*.995))}
+.jt2[data-action=lamp] .jt-plate::before{background-size:cover;filter:blur(30px) brightness(.36)}
+.jt2[data-action=lamp] .jt-flame{transform:scale(calc(1.4 - var(--pressure,0)*1.4))}
+.jt2[data-action=lamp] .jt-next{display:none}
+.jt2[data-action=lamp] .jt-speech{cursor:default;min-height:0;padding-block:1.2em}
+.jt2 .jt-pressure{
+  position:absolute;z-index:3;touch-action:none;padding:0;left:50%;width:clamp(68px,15dvh,152px);aspect-ratio:1;
+  border-radius:50%;border:2px solid #ffdc92b8;background:transparent;
+  box-shadow:0 0 18px #ffcc8659,inset 0 0 18px #ffe37b44;transform:translate(-50%,-50%);-webkit-touch-callout:none
+}
+.jt2 .jt-pressure:focus-visible{outline-offset:5px}
+.jt2 .jt-pressure.pressing{transform:translate(-50%,-50%) scale(calc(1 - var(--pressure,0)*.8));opacity:calc(1 - var(--pressure,0))}
+@keyframes jt-focus{from{transform:none}to{transform:var(--center)}}
+@keyframes jt-fall{from{transform:translateY(-15%) rotate(8deg);opacity:.5}}
+@keyframes jt-pounding{0%,40%,80%{translate:-3px 1px}20%,60%{translate:4px -2px}}
+@keyframes jt-forward{from{transform:scale(1.06) translateY(1%);opacity:.6}}
+@keyframes jt-rush{from{transform:translateX(50%);opacity:0}}
+@keyframes jt-stand{50%{transform:scale(1.009) translateY(.3%)}}
+@media(max-height:540px){
+  .jt2 .jt-instruction{top:11%;font-size:15px}
+  .jt2[data-action=lamp] .jt-speech{bottom:5%;padding:1em 1.2em .6em}
+}
+@media(max-width:430px){
+  .jt2[data-action=lamp] .jt-speech{bottom:3%;font-size:17px;padding-block:1.2em .8em}
+  .jt2 .jt-instruction{top:53%}
+}
+
+/* Room interactions are only visible when looking around. The one speaking
+   portrait stands behind the dialogue panel, with its face above the copy. */
+.jt2:not([data-room],[data-action="faint"]) .jt-person,
+.jt2:is([data-observing],[data-voice="narrator"],[data-voice="inner"]) :is(.jt-person,.jt-protect),
+.jt2:is([data-voice="narrator"],[data-actor="none"]) .jt-speaker {display:none!important}
+.jt2 .jt-person[data-pose=cower] img{mask-image:linear-gradient(#000 94%,transparent)}
+.jt2 .jt-speaker {
+  position:absolute;right:8vw;bottom:-1dvh;height:90dvh;max-width:62vw;
+  width:auto;object-fit:contain;object-position:top center;pointer-events:none;
+  filter:drop-shadow(0 3px 5px #160e0c4a)
+}
+.jt2:is([data-voice="narrator"],[data-voice="inner"],[data-cinema="ending"]) .jt-plate[data-art=yard] {
+  --image:url("assets/novel/quiet-yard.webp")!important
+}
+.jt2:is([data-voice="narrator"],[data-voice="inner"]) .jt-plate[data-art=yardWall] {
+  --image:url("assets/novel/quiet-gate.webp")!important
+}
+.jt2 .jt-top .story-map-link{color:#f7d99e}
+.jt2 .jt-speech.has-gates-avatar {
+  --avatar-size:clamp(62px,min(7.35vw,14dvh),110px);
+  --avatar-left:clamp(18px,2vw,38px);
+  --avatar-top:clamp(24px,4dvh,42px);
+  min-height:max(21dvh,calc(var(--avatar-size) + var(--avatar-top) + 16px));
+  padding-left:calc(var(--avatar-size) + var(--avatar-left) * 2);
+}
+.jt2 .jt-speech.has-gates-avatar p{padding-right:.65em}
+.jt2 .jt-speech[data-speaker=inner] .jt-name{background:#403328}
+.jt2:not([data-room]) .jt-aside{display:none}
+.jt2 .jt-speech p {overscroll-behavior:contain}
+@media(max-width:640px) {
+  .jt2 .jt-speech.has-gates-avatar{--avatar-size:clamp(44px,13vw,64px);--avatar-left:12px;--avatar-top:26px}
+  .jt2 .jt-speech.has-gates-avatar p{padding-right:0}
+  .jt2 .jt-speech .jt-name{font-size:14px;padding-inline:1em}
+  .jt2 .jt-aside{right:26%;bottom:10%;padding-right:10px}
+  .jt2 .jt-aside img{height:35px;width:35px}
+  .jt2 .jt-speech p{max-height:38dvh}
+  .jt2 .jt-tools button{padding-inline:.65em;white-space:nowrap}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .jt2 .jt-speech.has-gates-avatar{--avatar-size:clamp(40px,12dvh,62px);--avatar-left:16px;--avatar-top:19px}
+  .jt2 .jt-speech p{max-height:34dvh}
+  .jt2 .jt-open-study{min-height:34px;bottom:2.4dvh;padding-block:.25em}
+  .jt2 .jt-caption{max-height:66dvh;overflow:auto;bottom:19%;font-size:18px}
+  .jt2 .jt-aside{bottom:23%;right:20%}
+}
+@media(max-aspect-ratio:1/1){
+  .jt2 .jt-speaker{right:1vw;bottom:auto;top:14dvh;height:82dvh;max-width:98vw}
+}
+@media(max-height:500px){
+  .jt2 .jt-speaker{right:9vw;top:13dvh;height:78dvh}
+}
+@media(max-width:480px){
+  .jt2 .jt-top a:first-child span{display:none}
+  .jt2 .jt-top a:first-child{font-size:17px;padding-inline:.45em}
+  .jt2 .jt-top>:is(button,a){padding-inline:.45em;white-space:nowrap}
+}
+@media(max-width:350px){
+  .jt2 .jt-top {font-size:11px;gap:3px}
+}
+
+/* The drawing room has the same framing in Margaret’s and Thornton’s stories.
+   Recompute on rotation without adding a second resize or animation loop. */
+.vn-stage .vn-painting[data-house] {
+  --room-w:min(max(100vw,177.77778dvh),var(--room-width),calc(var(--room-height) * 16 / 9));
+  --room-h:calc(var(--room-w) * 9 / 16);
+  width:var(--room-w);height:var(--room-h);transform:none;
+  left:calc(max(0px, (100vw - var(--room-w)) / 2) + min(0px,max(100vw - var(--room-w), 50vw - var(--room-w) * var(--room-x))));
+  top:calc(max(0px, (100dvh - var(--room-h)) * .43) + min(0px,max(100dvh - var(--room-h), 50dvh - var(--room-h) * var(--room-y))));
+}
+.vn-stage[data-role=margaret]:has(.vn-painting[data-house])::before {
+  content:"";position:absolute;inset:-4%;z-index:-4;pointer-events:none;
+  background:var(--room-image) center / cover no-repeat;
+  filter:blur(16px) brightness(.42);
+}
+.jt-broken-pane {position:absolute;inset:0;pointer-events:none}
+.lo-plate:is([data-art="window-v6"],[data-art="sofa-v6"]) .lo-image>img {
+  bottom:9%;filter:drop-shadow(2px 4px 4px #160e0c69);pointer-events:none
+}
+.lo-plate[data-art="sofa-v6"] .lo-image>img[src$="/pose-cower.webp"] {bottom:26%}
+/* An object caption belongs to the room. Leave its occupants in the artwork. */
+.vn-stage .lo-view[data-card] .lo-plate:is([data-art="window-v6"],[data-art="sofa-v6"]) .lo-image>img {
+  visibility:inherit
+}

@@ -1,0 +1,74 @@
+/* The stage and its dialogue share a face. The badge has its own layout
+   slot, so changing an image during typing never moves a word. */
+.has-gates-avatar > img.gates-avatar {
+  position: absolute;
+  width: var(--avatar-size,clamp(60px,7vw,106px));
+  height: var(--avatar-size,clamp(60px,7vw,106px));
+  max-width: none;
+  left: var(--avatar-left,0px);
+  top: var(--avatar-top,0px);
+  border-radius: 50%;
+  border: 1.5px solid #bc9c63;
+  background: radial-gradient(ellipse at 44% 26%,#78614c,#392e23 78%);
+  object-fit: cover;
+  object-position: 50% 0;
+  box-shadow: inset 0 0 8px #24191255, 0 1px 5px #110f0d6b;
+  pointer-events: none;
+  user-select: none;
+}
+button.gates-hint {
+  --hint-diameter: clamp(44px, 3.6vw, 55px);
+  position: absolute;
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  width: var(--hint-diameter);
+  height: var(--hint-diameter);
+  min-height: 0;
+  border-radius: 50%;
+  border: 1px solid #f4dbaa;
+  color: #ffeec7;
+  background-color: #282119dd;
+  box-shadow: 0 1px 7px #11090480,inset 0 0 0 3px #d1b58f24;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+  transform: translate(-50%,-50%);
+}
+button.gates-hint:is(:hover,:focus-visible) {
+  border-color: #fff5c7;
+  background-color: #51371b;
+  outline: 2px solid #f8df9d;
+  outline-offset: 3px;
+}
+button.gates-hint::after {
+  position:absolute;
+  content:"";
+  inset:-2px;
+  border:2px solid #ffe5ab;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:.5;
+}
+button.gates-hint > svg {
+  position:static;
+  display:block;
+  width:64%;
+  height:68%;
+  pointer-events:none;
+  transform: rotate(-19deg);
+}
+@media (prefers-reduced-motion:no-preference) {
+  button.gates-hint::after { animation:gates-halo 2.05s ease-out infinite; }
+  button.gates-hint > svg { animation:gates-tap 2.05s ease-in-out infinite; }
+}
+@keyframes gates-halo {
+  0%,18% { opacity:.9; transform:scale(.96); }
+  77%,100% { opacity:0; transform:scale(1.48); }
+}
+@keyframes gates-tap {
+  0%,37%,100% { transform:translateY(1px) rotate(-19deg); }
+  18% { transform:translateY(-3px) rotate(-19deg); }
+}

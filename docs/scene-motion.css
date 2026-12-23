@@ -1,0 +1,359 @@
+/* Move the image and its registered effects through the same camera framing. */
+.film-picture-space {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  animation: film-arrive 1.12s cubic-bezier(.14,.7,.2,1) both;
+}
+.film-picture-space > .film-photo { animation: none; }
+
+/* One photograph per frame. The edge tint and glazing stay still while
+   the camera moves, with no blurred copy of the entire screen to sample. */
+.film-frame .film-edge {
+  background: radial-gradient(ellipse at 53% 47%, transparent 41%, #1b1b1870 97%);
+  mask-image: none;
+  filter: none;
+}
+body[data-film-home] .site-header {
+  backdrop-filter:none;
+  background:linear-gradient(105deg,#241e17ea,#312e27d9);
+}
+.film .film-nav :is(a,.button),.film .film-card::before {backdrop-filter:none;}
+.film-home .film-frame {animation:none;}
+.film-home .film-card {animation-delay:.12s;}
+body[data-looking] .film-picture-space,
+body[data-looking] .film-picture-space *,
+body[data-looking] .film-effect::before,
+body[data-looking] .film-effect::after {animation-play-state:paused;}
+
+/* Closing gate leaves slide independently. Animating background-size here
+   would rasterize both full-height panels on each step. */
+.film.is-turning[data-cut="gates"] .film-transition {
+  background:none;
+  animation:film-gate-dim var(--cut-time) ease-in both;
+}
+.film.is-turning[data-cut="gates"] .film-transition::before,
+.film.is-turning[data-cut="gates"] .film-transition::after {
+  content:"";
+  position:absolute;
+  inset:0 49% 0 0;
+  background:linear-gradient(90deg,#382a25,#6f4b34);
+  animation:film-gate-left var(--cut-time) cubic-bezier(.46,0,.63,1) both;
+}
+.film.is-turning[data-cut="gates"] .film-transition::after {
+  inset:0 0 0 49%;
+  background:linear-gradient(270deg,#382a25,#6f4b34);
+  animation-name:film-gate-right;
+}
+@keyframes film-gate-left {from{transform:translateX(-100%)}to{transform:none}}
+@keyframes film-gate-right {from{transform:translateX(100%)}to{transform:none}}
+@keyframes film-gate-dim {from{opacity:.65}to{opacity:.94}}
+@keyframes film-defocus {from{opacity:1}to{opacity:.4;transform:scale(1.035)}}
+
+.film {
+  --plate-x: .5;
+  --plate-y: .5;
+}
+.film[data-art="boucher-room"] { --plate-x: .65; }
+.film[data-art="helstone-home"], .film[data-art="helstone"],
+.film[data-art="thornton-after"], .film[data-art="drawing-room"] { --plate-x: .66; }
+.film[data-art="thornton-study"], .film[data-art="factory-office"],
+.film[data-art="dinner"] { --plate-x: .57; }
+.film[data-art="street"], .film[data-art="silence"], .film[data-art="gathering"],
+.film[data-art="breaking"], .film[data-art="thornton-steps"],
+.film[data-art="carriage"] { --plate-x: .58; }
+.film[data-art="boucher-jack"] { --plate-x: .53; }
+.film[data-art="thornton-letter"] { --plate-x: .59; }
+.film[data-art="milton-passage"] { --plate-x: .61; }
+.film[data-art="helstone-wind"] { --plate-x: .59; }
+.film[data-art="yard-retreat"] { --plate-x: .59; }
+.film-picture-space > .film-photo {
+  object-position: calc(100% * var(--plate-x)) calc(100% * var(--plate-y));
+}
+.film-frame:has(.film-picture-space) > .film-edge {
+  background-position: calc(100% * var(--plate-x)) calc(100% * var(--plate-y));
+}
+
+/* Effects use coordinates on the source picture, including cover cropping. */
+.film-atmosphere {
+  --cover-width: max(100cqw, calc(100cqh * var(--scene-ratio, 1.77778)));
+  --cover-height: max(100cqh, calc(100cqw / var(--scene-ratio, 1.77778)));
+  position: absolute;
+  left: calc((100cqw - var(--cover-width)) * var(--plate-x));
+  top: calc((100cqh - var(--cover-height)) * var(--plate-y));
+  width: var(--cover-width);
+  height: var(--cover-height);
+  pointer-events: none;
+}
+.film-effect {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Light added only around a lamp, candle, window or hearth already in view. */
+.film-effect--lantern { inset: 0; }
+.film-effect--lantern::before,
+.film-effect--lantern::after {
+  content: "";
+  position: absolute;
+  inset: var(--light-y, 50%) auto auto var(--light-x, 50%);
+  width: var(--light-width, 17%);
+  height: var(--light-height, 28%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffb15b9e 0%, #e69a5747 28%, #ad5c1625 53%, transparent 72%);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.film-effect--lantern::before { animation: flame-near 4.7s ease-in-out infinite; }
+.film-effect--lantern::after {
+  inset: var(--light-secondary-y, 50%) auto auto var(--light-secondary-x, 50%);
+  width: var(--light-secondary-width, 8%);
+  height: var(--light-secondary-height, 13%);
+  animation: flame-distant 5.9s ease-in-out infinite;
+}
+@keyframes flame-near {
+  0%, 100% { opacity: calc(var(--light-power, 0) * .68); transform: translate(-50%, -50%) scale(.96, 1); }
+  18% { opacity: calc(var(--light-power, 0) * .38); transform: translate(-50%, -50%) scale(.91, .93); }
+  29% { opacity: var(--light-power, 0); transform: translate(-49.4%, -50.9%) scale(1.02, 1.09); }
+  44% { opacity: calc(var(--light-power, 0) * .58); transform: translate(-50.6%, -50%) scale(.95, .97); }
+  63% { opacity: calc(var(--light-power, 0) * .84); transform: translate(-49.5%, -51%) scale(1.04, 1.05); }
+  76% { opacity: calc(var(--light-power, 0) * .46); transform: translate(-50%, -50.2%) scale(.91, 1); }
+  92% { opacity: calc(var(--light-power, 0) * .81); transform: translate(-50%, -50.6%) scale(1.01, 1.03); }
+}
+@keyframes flame-distant {
+  0%, 100% { opacity: calc(var(--light-secondary-power, 0) * .55); }
+  28% { opacity: var(--light-secondary-power, 0); }
+  45% { opacity: calc(var(--light-secondary-power, 0) * .3); }
+  63% { opacity: calc(var(--light-secondary-power, 0) * .82); }
+  80% { opacity: calc(var(--light-secondary-power, 0) * .6); }
+}
+.film[data-art="street"] {
+  --light-x: 41.6%; --light-y: 26.9%; --light-power: .75; --light-width: 15%; --light-height: 25%;
+  --light-secondary-x: 72.6%; --light-secondary-y: 39.6%; --light-secondary-power: .54;
+}
+.film[data-art="silence"] {
+  --light-x: 62.4%; --light-y: 45.2%; --light-power: .64; --light-width: 10%; --light-height: 17%;
+}
+.film[data-art="boucher-room"] {
+  --light-x: 87.5%; --light-y: 63.1%; --light-power: .76; --light-width: 21%; --light-height: 32%;
+}
+.film[data-art="boucher-jack"] {
+  --light-x: 90.9%; --light-y: 13.3%; --light-power: .76; --light-width: 19%; --light-height: 28%;
+}
+.film[data-art="home"] { --light-x: 96.3%; --light-y: 48.1%; --light-power: .72; --light-width: 22%; }
+.film[data-art="bessy"] {
+  --light-x: 98%; --light-y: 58.5%; --light-power: .76; --light-width: 20%;
+  --light-secondary-x: 87.4%; --light-secondary-y: 1%; --light-secondary-power: .25;
+}
+.film[data-art="carriage"] {
+  --light-x: 23.9%; --light-y: 27.1%; --light-power: .66; --light-width: 15%; --light-height: 27%;
+  --light-secondary-x: 52.6%; --light-secondary-y: 48.7%; --light-secondary-power: .34;
+}
+.film[data-art="dinner"] {
+  --light-x: 57.4%; --light-y: 46.3%; --light-power: .6; --light-width: 21%; --light-height: 26%;
+  --light-secondary-x: 36%; --light-secondary-y: 29.4%; --light-secondary-power: .36;
+}
+.film[data-art="thornton-study"] {
+  --light-x: 79.8%; --light-y: 49.6%; --light-power: .83; --light-width: 24%; --light-height: 37%;
+  --light-secondary-x: 66.8%; --light-secondary-y: 24.4%; --light-secondary-power: .42;
+}
+.film[data-art="thornton-letter"] {
+  --light-x: 95%; --light-y: 13.7%; --light-power: .88; --light-width: 31%; --light-height: 40%;
+  --light-secondary-x: 74.4%; --light-secondary-y: 15.6%; --light-secondary-power: .32;
+}
+.film[data-art="gathering"] { --light-x: 47.9%; --light-y: 46.3%; --light-power: .64; --light-width: 15%; --light-height: 25%; }
+.film[data-art="breaking"] {
+  --light-x: 34.2%; --light-y: 20.4%; --light-power: .7; --light-width: 16%; --light-height: 28%;
+  --light-secondary-x: 60.5%; --light-secondary-y: 24.4%; --light-secondary-power: .3;
+}
+.film[data-art="higgins-hearth"] {
+  --light-x: 8%; --light-y: 44%; --light-power: .92; --light-width: 27%; --light-height: 45%;
+  --light-secondary-x: 35%; --light-secondary-y: 66%; --light-secondary-power: .19;
+  --light-secondary-width: 38%; --light-secondary-height: 23%;
+}
+.film[data-art="milton-passage"] {
+  --light-x: 19.7%; --light-y: 12.2%; --light-power: .83; --light-width: 21%; --light-height: 36%;
+  --light-secondary-x: 64.1%; --light-secondary-y: 51%; --light-secondary-power: .29;
+}
+.film[data-art="thornton-mother"] {
+  --light-x: 84.1%; --light-y: 10.7%; --light-power: .68; --light-width: 22%; --light-height: 30%;
+  --light-secondary-x: 63%; --light-secondary-y: 70%; --light-secondary-power: .18;
+  --light-secondary-width: 36%; --light-secondary-height: 20%;
+}
+.film[data-art="yard-retreat"] {
+  --light-x: 20.5%; --light-y: 36.1%; --light-power: .41; --light-width: 10%; --light-height: 16%;
+}
+
+/* A softly masked copy bends only the curtain, loose hair or fabric. */
+.film-effect--wind {
+  inset: 0;
+  --wind-x: var(--wind-primary-x, 50%);
+  --wind-y: var(--wind-primary-y, 50%);
+  --wind-width: var(--wind-primary-width, 6%);
+  --wind-height: var(--wind-primary-height, 9%);
+  --wind-dx: var(--wind-primary-dx, .32%);
+  --wind-dy: var(--wind-primary-dy, -.12%);
+  --wind-angle: var(--wind-primary-angle, .45deg);
+}
+.film-effect--wind::before,
+.film-effect--wind::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--scene-image);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform-origin: var(--wind-x) var(--wind-y);
+  mask-image: radial-gradient(
+    ellipse var(--wind-width) var(--wind-height) at var(--wind-x) var(--wind-y),
+    #000e, #000a 47%, transparent 100%
+  );
+  opacity: var(--wind-present, 0);
+  animation: drift-fabric var(--wind-duration, 6.7s) ease-in-out infinite;
+}
+.film-effect--wind::after {
+  --wind-x: var(--wind-secondary-x, 50%);
+  --wind-y: var(--wind-secondary-y, 50%);
+  --wind-width: var(--wind-secondary-width, 5%);
+  --wind-height: var(--wind-secondary-height, 6%);
+  --wind-dx: var(--wind-secondary-dx, -.23%);
+  --wind-dy: var(--wind-secondary-dy, .1%);
+  --wind-angle: var(--wind-secondary-angle, -.4deg);
+  opacity: var(--wind-secondary-present, 0);
+  animation-delay: -2.6s;
+}
+@keyframes drift-fabric {
+  0%, 100% { transform: none; }
+  25% { transform: translate(calc(var(--wind-dx) * -.5), var(--wind-dy)) rotate(calc(var(--wind-angle) * -.7)); }
+  59% { transform: translate(var(--wind-dx), var(--wind-dy)) rotate(var(--wind-angle)); }
+  79% { transform: translate(calc(var(--wind-dx) * .52), calc(var(--wind-dy) * .3)) rotate(calc(var(--wind-angle) * .26)); }
+}
+.film[data-art="boucher-room"] {
+  --wind-present: .87; --wind-primary-x: 43.4%; --wind-primary-y: 25%; --wind-primary-width: 3.6%; --wind-primary-height: 17%;
+  --wind-primary-dx: .44%; --wind-primary-angle: .8deg;
+  --wind-secondary-present: .7; --wind-secondary-x: 66.2%; --wind-secondary-y: 29.4%;
+  --wind-secondary-width: 4.5%; --wind-secondary-height: 5.5%;
+}
+.film[data-art="boucher-jack"] {
+  --wind-present: .68; --wind-primary-x: 44.3%; --wind-primary-y: 14.3%; --wind-primary-width: 5.9%; --wind-primary-height: 8%;
+  --wind-primary-dx: .3%;
+}
+.film[data-art="helstone-home"] {
+  --wind-present: .92; --wind-primary-x: 55%; --wind-primary-y: 46%; --wind-primary-width: 5%; --wind-primary-height: 36%;
+  --wind-primary-dx: .72%; --wind-primary-angle: 1.1deg;
+  --wind-secondary-present: .77; --wind-secondary-x: 68.1%; --wind-secondary-y: 91%; --wind-secondary-width: 12%; --wind-secondary-height: 17%;
+  --wind-secondary-dx: .54%; --wind-secondary-angle: .8deg;
+}
+.film[data-art="helstone"] {
+  --wind-present: .92; --wind-primary-x: 33%; --wind-primary-y: 19%; --wind-primary-width: 32%; --wind-primary-height: 16%;
+  --wind-primary-dx: .58%; --wind-primary-angle: .85deg;
+}
+.film[data-art="helstone-wind"] {
+  --wind-present: .98; --wind-primary-x: 25.7%; --wind-primary-y: 35%; --wind-primary-width: 9.9%; --wind-primary-height: 27%;
+  --wind-primary-dx: .74%; --wind-primary-dy: -.22%; --wind-primary-angle: 1.4deg; --wind-duration: 5.8s;
+  --wind-secondary-present: .8; --wind-secondary-x: 58%; --wind-secondary-y: 25%; --wind-secondary-width: 12%; --wind-secondary-height: 21%;
+  --wind-secondary-dx: -.47%; --wind-secondary-angle: -.76deg;
+}
+.film[data-art="loom-close"] {
+  --wind-present: .75; --wind-primary-x: 53%; --wind-primary-y: 42%; --wind-primary-width: 24%; --wind-primary-height: 7%;
+  --wind-primary-dx: .09%; --wind-primary-dy: .12%; --wind-primary-angle: .1deg; --wind-duration: 3.5s;
+}
+.film[data-art="carriage"] {
+  --wind-present: .86; --wind-primary-x: 91.3%; --wind-primary-y: 31%; --wind-primary-width: 8.9%; --wind-primary-height: 29%;
+  --wind-primary-dx: .61%; --wind-primary-angle: .71deg;
+}
+.film[data-art="parsonage"] {
+  --wind-present: .72; --wind-primary-x: 92%; --wind-primary-y: 25%; --wind-primary-width: 8%; --wind-primary-height: 16%;
+}
+.film[data-art="gathering"] {
+  --wind-present: .73; --wind-primary-x: 88%; --wind-primary-y: 72%; --wind-primary-width: 11%; --wind-primary-height: 18%;
+  --wind-primary-dx: .45%; --wind-primary-angle: .82deg;
+}
+.film[data-art="breaking"] {
+  --wind-present: .77; --wind-primary-x: 84.8%; --wind-primary-y: 67.8%; --wind-primary-width: 8%; --wind-primary-height: 13%;
+  --wind-primary-dx: .39%; --wind-primary-angle: .66deg;
+}
+.film[data-art="thornton-steps"] {
+  --wind-present: .77; --wind-primary-x: 32%; --wind-primary-y: 77%; --wind-primary-width: 13%; --wind-primary-height: 21%;
+  --wind-primary-dx: .48%; --wind-primary-angle: .6deg;
+}
+.film[data-art="thornton-after"] {
+  --wind-present: .83; --wind-primary-x: 61%; --wind-primary-y: 72%; --wind-primary-width: 11%; --wind-primary-height: 24%;
+}
+
+/* The separate cutout traverses a calibrated route down each street. */
+.film-effect--pedestrian {
+  left: var(--walker-x, 64%);
+  top: var(--walker-y, 76%);
+  width: var(--walker-width, 4.6%);
+  height: auto;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: crosses-the-street var(--walker-time, 12s) -.4s linear infinite;
+}
+.film-effect--pedestrian img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: center 100%;
+  animation: walking-step .53s ease-in-out infinite alternate;
+}
+.film[data-art="street"] {
+  --walker-x: 69.3%; --walker-y: 93.5%; --walker-width: 4.65%; --walker-dx: .22; --walker-dy: -.027; --walker-light: .82;
+}
+.film[data-art="silence"] {
+  --walker-x: 58%; --walker-y: 87%; --walker-width: 4.8%; --walker-dx: .31; --walker-dy: -.058; --walker-light: .84;
+}
+.film[data-art="milton-passage"] {
+  --walker-x: 62%; --walker-y: 76.5%; --walker-width: 3.75%; --walker-dx: .27; --walker-dy: -.065; --walker-light: .85;
+}
+.film[data-art="yard-retreat"] {
+  --walker-x: 76%; --walker-y: 54.8%; --walker-width: 2.35%; --walker-dx: .12; --walker-dy: -.024;
+  --walker-light: .71; --walker-time: 10.5s;
+}
+@keyframes crosses-the-street {
+  0%, 6% { opacity: 0; transform: translateY(-100%) scale(1.03); }
+  17% { opacity: .84; }
+  70% { opacity: .73; }
+  85%, 100% {
+    opacity: 0;
+    transform: translate(calc(var(--cover-width) * var(--walker-dx, .24)), calc(-100% + var(--cover-height) * var(--walker-dy, -.1))) scale(.71);
+  }
+}
+@keyframes walking-step {
+  from { transform: translateY(-1.4%) rotate(-.45deg); }
+  to { transform: translateY(0) rotate(.5deg); }
+}
+
+.film-actor-motion { position: absolute; inset: 0; pointer-events: none; }
+.film-actor[data-actor-motion="wind"] .film-actor-motion::before,
+.film-actor[data-actor-motion="wind"] .film-actor-motion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--actor-image) center bottom / contain no-repeat;
+  mask-image: radial-gradient(ellipse 49% 31% at 50% 91%, #000d, #0008 56%, transparent 100%);
+  transform-origin: 50% 62%;
+  animation: coat-edge-in-the-wind 6.8s ease-in-out infinite;
+}
+.film-actor[data-actor-motion="wind"] .film-actor-motion::after {
+  mask-image: radial-gradient(ellipse 23% 10% at 50% 9%, #0009, #0007 55%, transparent 100%);
+  transform-origin: 50% 14%;
+  animation-duration: 5.6s;
+  animation-delay: -2.6s;
+}
+@keyframes coat-edge-in-the-wind {
+  0%, 100% { transform: none; }
+  34% { transform: translateX(.25%) rotate(-.32deg); }
+  67% { transform: translateX(-.43%) rotate(.37deg); }
+}
+@media (max-width: 650px) {
+  .film { --plate-y: .46; }
+  .film[data-art="street"] {
+    --walker-x: 45%; --walker-y: 91.6%; --walker-width: 4.1%; --walker-dx: .24; --walker-dy: -.018;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-picture-space { animation: none; }
+  .film-atmosphere, .film-actor-motion { display: none; }
+}

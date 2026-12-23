@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151513">
+  <meta name="description" content="An interactive adaptation of Elizabeth Gaskell's North and South. Follow the Marlborough Mills riot through three perspectives.">
+  <title>When the Gates Break</title>
+  <meta name="gates-release" content="12">
+  <script>
+    // On a direct story link, start the first photograph before the story code.
+    (function () {
+      const name=({boucher:"home",margaret:"quiet-bedroom",thornton:"night-v6"})[location.hash.match(/^#story\/(boucher|margaret|thornton)(?:\/|$)/)?.[1]];
+      if(!name)return;
+      const hint=document.createElement("link");
+      hint.rel="preload";hint.as="image";hint.href="assets/novel/"+name+".webp";
+      document.head.append(hint);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="immersive.css?v=12">
+  <link rel="stylesheet" href="cinematic-layout.css?v=12">
+  <link rel="stylesheet" href="scene-motion.css?v=12">
+  <link rel="stylesheet" href="margaret-explore.css?v=12">
+  <script src="content.js?v=14" defer></script>
+  <script src="thornton.js?v=12" defer></script>
+  <script src="boucher.js?v=12" defer></script>
+  <script src="margaret.js?v=12" defer></script>
+  <script src="thornton-v3.js?v=12" defer></script>
+  <script src="boucher-v3.js?v=12" defer></script>
+  <script src="margaret-v3.js?v=12" defer></script>
+  <script src="thornton-deluxe.js?v=14" defer></script>
+  <script src="boucher-deluxe.js?v=14" defer></script>
+  <script src="margaret-deluxe.js?v=14" defer></script>
+  <script src="state.js?v=14" defer></script>
+  <script src="margaret-explore.js?v=12" defer></script>
+  <script src="explore-audio.js?v=12" defer></script>
+  <script src="speaker-portraits.js?v=12" defer></script>
+  <script src="explore.js?v=12" defer></script>
+  <link rel="stylesheet" href="visual-novel.css?v=12">
+  <link rel="stylesheet" href="vn-observe.css?v=12">
+  <script src="reading-lines.js?v=12" defer></script>
+  <script src="observation-lines.js?v=12" defer></script>
+  <script src="vn-observe.js?v=12" defer></script>
+  <link rel="stylesheet" href="objects.css?v=12">
+  <script src="object-maps.js?v=14" defer></script>
+  <script src="objects.js?v=14" defer></script>
+  <script src="margaret6-room.js?v=12" defer></script>
+  <script src="visual-novel.js?v=13" defer></script>
+  <link rel="stylesheet" href="thornton2.css?v=12">
+  <link rel="stylesheet" href="thornton-cinema.css?v=12">
+  <link rel="stylesheet" href="speaker-portraits.css?v=12">
+  <link rel="stylesheet" href="milton-fonts.css?v=12">
+  <link rel="stylesheet" href="milton-map.css?v=12">
+  <link rel="stylesheet" href="record-chapters.css?v=12">
+  <link rel="stylesheet" href="record.css?v=12">
+  <script src="thornton2-data.js?v=14" defer></script>
+  <script src="thornton-cinema.js?v=12" defer></script>
+  <script src="thornton2.js?v=14" defer></script>
+  <script src="assessment-map.js?v=14" defer></script>
+  <script src="assessment-model.js?v=14" defer></script>
+  <script src="milton-map.js?v=12" defer></script>
+  <script src="record-chapters.js?v=14" defer></script>
+  <script src="record.js?v=12" defer></script>
+  <script src="record-pdf.js?v=12" defer></script>
+  <script src="app.js?v=14" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="When the Gates Break, home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>When the<br>Gates Break</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#prologue" data-nav="prologue">Prologue</a>
+        <a href="#people" data-nav="people" aria-label="The People of Milton">People</a>
+        <a href="#perspectives" data-nav="perspectives">Characters</a>
+      </nav>
+      <a class="notes-link history-link" href="#history" data-nav="history"><span class="history-mark" aria-hidden="true"></span> My history</a>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1"></main>
+  <noscript>This interactive story requires JavaScript. Enable it in your browser and reload the page.</noscript>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Adapted from <cite>North and South</cite> by Elizabeth Gaskell</p>
+      <a href="#guide">Story guide <span aria-hidden="true">→</span></a>
+    </div>
+  </footer>
+</body>
+</html>

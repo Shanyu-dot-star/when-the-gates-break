@@ -1,0 +1,425 @@
+/* The People of Milton · a single illustrated plate and its portrait leaves */
+.mp-atlas {
+  --mp-ink: #33271f;
+  --mp-umber: #5e4734;
+  --mp-brass: #9b7a48;
+  --mp-wine: #793f3b;
+  --mp-paper: #f2e8d3;
+  --mp-rule: #98774885;
+  --mp-page: linear-gradient(#f7ecd5b5, #f4e8cf99), url(assets/manuscript/parchment.webp) center/cover;
+  --mp-type: "EB Garamond", Georgia, serif;
+  --mp-title: "Cormorant Garamond", Georgia, serif;
+  --mp-caps: "Cinzel", Georgia, serif;
+  color-scheme: light;
+  isolation: isolate;
+  position: relative;
+  text-align: center;
+  color: var(--mp-ink);
+  background: var(--mp-page), var(--mp-paper);
+  box-shadow: inset 0 0 clamp(32px,6vw,108px) #8a501320;
+  padding: max(20px,2.5svh) 0 max(22px,2.75svh);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font: 400 1.15rem/1.38 var(--mp-type);
+  -webkit-text-size-adjust: 100%;
+}
+.mp-atlas::before {
+  content: "";
+  position: absolute;
+  inset: clamp(7px,.9vw,17px);
+  border: 1px solid var(--mp-rule);
+  outline: 1px solid #97744747;
+  outline-offset: 4px;
+  pointer-events: none;
+  z-index: -1;
+}
+.mp-atlas button, .mp-atlas a, .mp-atlas summary {
+  -webkit-tap-highlight-color: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mp-atlas button { appearance: none; background: none; padding: 0; border: 0; font: inherit; }
+.mp-atlas :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--mp-wine);
+  outline-offset: 3px;
+}
+.mp-atlas .mp-upper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  inset: clamp(20px,2.3vw,40px) clamp(24px,3vw,60px) auto;
+  pointer-events: none;
+  z-index: 3;
+}
+.mp-atlas .mp-upper > * { pointer-events: auto; }
+.mp-atlas .mp-return, .mp-atlas .mp-skip {
+  color: var(--mp-wine);
+  font-size: 1.07rem;
+  font-style: italic;
+  padding: .25em .5em;
+  border-bottom: 1px solid var(--mp-rule);
+}
+.mp-atlas .mp-skip { margin-left: auto; }
+.mp-heading { padding-inline: 1rem; }
+.mp-heading h1 {
+  margin: 0 auto .08em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .32em;
+  font: 600 clamp(2.5rem,min(4.6vw,5.8svh),4rem)/1 var(--mp-title);
+  letter-spacing: -.035em;
+}
+.mp-flourish {
+  display: block;
+  width: clamp(100px,12vw,190px);
+  color: #896635;
+  pointer-events: none;
+}
+.mp-heading p {
+  color: var(--mp-umber);
+  font: italic 400 clamp(1rem,1.3vw,1.2rem)/1.15 var(--mp-type);
+}
+.mp-atlas .mp-return:active { background-color: #d5b77a38; }
+/* Leave room for the heading and the single-row key. Short screens scroll
+   vertically rather than shrinking the secondary captions below 14 px. */
+.mp-chart {
+  position: relative;
+  width: min(96vw,1650px,max(1060px,calc((86svh - 5.25rem)*1760/896)));
+  aspect-ratio: 1760/896;
+  margin: .35rem auto .6rem;
+  container-type: inline-size;
+}
+.mp-set { display: contents; }
+.mp-atlas .mp-person {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  z-index: 1;
+  transition: opacity .19s ease;
+}
+.mp-name {
+  display: block;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.018em;
+}
+.mp-role { color: var(--mp-wine); line-height: 1.17; }
+.mp-house {
+  position: absolute;
+  transform: translateX(-50%);
+  font: 600 max(.93rem,1.42cqw)/1.28 var(--mp-caps);
+  letter-spacing: .06em;
+  color: var(--mp-wine);
+  white-space: nowrap;
+}
+.mp-house::before, .mp-house::after {
+  content: "";
+  display: inline-block;
+  width: 2.1cqw;
+  height: 1px;
+  margin: 0 .65cqw .28em;
+  background: var(--mp-rule);
+}
+.mp-atlas .mp-person {
+  width: var(--mp-diameter);
+  left: var(--mp-x);
+  top: var(--mp-y);
+  font: 400 max(.875rem,1.32cqw)/1.1 var(--mp-type);
+}
+.mp-atlas .mp-name { font-size: max(1rem,1.54cqw); margin-top: .42cqw; }
+.mp-atlas .mp-lead .mp-name { font-size: 1.83cqw; }
+.mp-atlas .mp-lead .mp-role { font-size: 1.48cqw; font-weight: 600; }
+.mp-ring {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #825c2e;
+  padding: clamp(3px,.28vw,5px);
+  background: linear-gradient(135deg,#89673d,#e6c993 23%,#8d6734 53%,#ebd2a4 74%,#946630);
+  box-shadow: 0 0 0 1px #f3e3bf, 0 0 0 2px #9976499c, 1px 3px 6px #4b2c163b, inset 0 0 0 1px #f4dfb2;
+  transition: scale .2s ease;
+}
+.mp-ring.mp-gilded {
+  border-color: #745022;
+  padding: clamp(4px,.39vw,7px);
+  box-shadow: 0 0 0 2px #eed9ac, 0 0 0 3px #87602e, 2px 4px 9px #55381b45, inset 0 0 0 1px #fff1cf;
+}
+.mp-gilded::before, .mp-gilded::after {
+  content: "";
+  position: absolute;
+  top: 47%;
+  left: -5%;
+  width: 6%;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg,#f5dfa2,#ac7b37);
+  border: 1px solid #865d2f;
+}
+.mp-gilded::after { left: 99%; }
+.mp-group { outline: 1px dashed #936c36; outline-offset: 4px; }
+.mp-picture {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #88623c;
+  background: radial-gradient(ellipse at 50% 40%, #ecdcb8, #b49c77);
+}
+.mp-picture img { position: absolute; height: auto; max-width: none; }
+.mp-picture::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 9px #3926157d;
+  background-color: #9058170c;
+}
+.mp-person.mp-selected { z-index: 2; }
+.mp-selected .mp-ring {
+  scale: 1.05;
+  box-shadow: 0 0 0 2px #f7e2aa, 0 0 0 4px #aa762b, 1px 4px 10px #75471755;
+}
+.mp-person.mp-dim { opacity: .38; }
+.mp-family { --mp-line: #795843; }
+.mp-friend { --mp-line: #69745b; }
+.mp-work { --mp-line: #a08250; }
+.mp-dispute { --mp-line: #8a4743; }
+.mp-care { --mp-line: #657786; }
+.mp-lines { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.mp-link { transition: opacity .3s; }
+.mp-link path {
+  stroke: var(--mp-line);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.mp-link.mp-dispute path { stroke-dasharray: .036 .025; }
+.mp-link.mp-care path { stroke-dasharray: .003 .025; stroke-width: 2.4; }
+.mp-link text {
+  opacity: 0;
+  font: italic 400 23px var(--mp-type);
+  fill: color-mix(in srgb,var(--mp-line), #24180c 45%);
+  stroke: #f1e5ce;
+  stroke-linejoin: round;
+  stroke-width: 7px;
+  paint-order: stroke;
+}
+.mp-chart:not(.mp-studying) .mp-key-link text { opacity: 1; }
+.mp-studying .mp-link:not(.mp-lit) { opacity: .16; }
+
+.mp-link.mp-lit path { stroke-width: 2.95; }
+.mp-link.mp-lit text { opacity: 1; fill: #35251a; }
+
+.mp-lower {
+  width: min(92%, 1530px);
+  margin: 0 auto;
+  color: var(--mp-umber);
+  border-top: 1px solid var(--mp-rule);
+  padding-top: .45rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+}
+.mp-key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  grid-area: 1/2;
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem,2vw,2.1rem);
+  font: 400 clamp(1rem,1.25vw,1.22rem)/1.2 var(--mp-type);
+}
+.mp-key li { display: flex; align-items: center; gap: .55em; }
+.mp-key li::before {
+  content: "";
+  width: 1.8em;
+  border-top: 2px solid var(--mp-line);
+}
+.mp-key .mp-care::before { border-top: 3px dotted var(--mp-line); }
+.mp-key .mp-dispute::before { border-top-style: dashed; }
+.mp-atlas summary {
+  list-style: none;
+  width: fit-content;
+  padding: .6rem 0;
+  color: var(--mp-wine);
+  font: 600 clamp(.83rem,1.08vw,1rem)/1.25 var(--mp-caps);
+  letter-spacing: .045em;
+}
+.mp-atlas summary::-webkit-details-marker { display: none; }
+.mp-atlas summary::after { content: " +"; }
+.mp-atlas details[open] summary::after { content: " −"; }
+.mp-atlas summary:hover { color: #51271e; }
+.mp-context { grid-area: 1/1/2/-1; }
+.mp-context summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: .25em;
+}
+.mp-context dl {
+  display: grid;
+  text-align: left;
+  margin: .6rem auto 1.45rem;
+  grid-template-columns: repeat(auto-fit,minmax(min(275px,100%),1fr));
+  grid-gap: 1.1rem 2.4rem;
+}
+.mp-context dt { font-weight: 600; color: var(--mp-ink); }
+.mp-context dd { margin: .15em 0 0; font-size: 1.09rem; }
+.mp-foot { grid-area: 1/3; justify-self: end; }
+.mp-foot nav { display: flex; justify-content: center; gap: .9em; }
+.mp-foot nav a {
+  padding: .76em 1.26em;
+  border: 1px solid var(--mp-brass);
+  outline: 1px solid #b89e739e;
+  outline-offset: -5px;
+  font: 600 .93rem/1.25 var(--mp-caps);
+  letter-spacing: .045em;
+}
+.mp-foot .mp-next { background: var(--mp-wine); color: #fff4db; }
+.mp-foot .mp-next:hover { background: #643332; }
+.mp-foot .mp-back:hover { background: #cda16230; }
+.mp-foot nav a:focus-visible { outline: 2px solid var(--mp-wine); outline-offset: 3px; }
+.mp-atlas .mp-return:hover, .mp-atlas .mp-skip:hover { border-color: currentColor; }
+
+/* Portrait leaves use native dialog focus handling, including Escape. */
+body:has(.mp-dialog[open]) { overflow: hidden; }
+.mp-atlas .mp-dialog {
+  padding: 0;
+  border: 1px solid var(--mp-brass);
+  color: var(--mp-ink);
+  width: min(92vw, 690px);
+  max-width: none;
+  height: fit-content;
+  max-height: 89dvh;
+  background: var(--mp-page), var(--mp-paper);
+  box-shadow: 0 15px 80px #20160966;
+  margin: auto;
+  overscroll-behavior: contain;
+  font: 400 1.15rem/1.37 var(--mp-type);
+  text-align: left;
+}
+.mp-dialog::backdrop { background: #27180eb3; }
+.mp-entry {
+  position: relative;
+  margin: 8px;
+  padding: clamp(1.3rem,4vw,2.35rem) clamp(1.15rem,4.25vw,3.1rem);
+  border: 1px solid var(--mp-rule);
+  outline: 1px solid #997a4240;
+  outline-offset: -5px;
+}
+.mp-entry header { text-align: center; }
+.mp-entry header .mp-ring { width: clamp(84px,13svh,136px); margin: 0 auto .65rem; }
+.mp-entry h2 {
+  font: 600 clamp(1.85rem,4.4vw,2.65rem)/1.05 var(--mp-title);
+  color: var(--mp-wine);
+}
+.mp-entry h3 {
+  font: 600 .91rem/1.28 var(--mp-caps);
+  margin: 1.05rem 0 .26rem;
+  letter-spacing: .048em;
+  color: var(--mp-wine);
+}
+.mp-entry .mp-role { font-weight: 600; font-size: 1.14em; margin: .22em 0 .55em; }
+.mp-position { color: var(--mp-umber); text-wrap: balance; }
+.mp-entry ul { padding: 0; margin: .55rem 0 1.1rem; list-style: none; }
+.mp-entry li { border-bottom: 1px solid var(--mp-rule); }
+.mp-entry li button {
+  width: 100%;
+  min-height: 44px;
+  padding: .44em .25em;
+  display: flex;
+  align-items: center;
+  gap: .2em .65em;
+}
+.mp-entry li button::before { content: ""; width: 5px; height: 5px; transform: rotate(45deg); background: var(--mp-line); }
+.mp-entry li strong { font-weight: 600; text-align: left; }
+.mp-entry li span { margin-left: auto; text-align: right; font-style: italic; color: var(--mp-umber); }
+.mp-entry li button::after { content: "›"; color: var(--mp-wine); font-size: 1.25em; line-height: 1; }
+.mp-entry li button:hover { background-color: #d5b77a32; }
+.mp-entry details summary { padding-top: .35rem; }
+.mp-atlas .mp-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 46px;
+  height: 46px;
+  color: var(--mp-wine);
+  font-size: 2rem;
+  line-height: 1;
+}
+.mp-atlas .mp-close:hover { background-color: #c1995e32; }
+.mp-shelf { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+.mp-shelf .mp-ring { position: absolute; }
+.mp-leaving { pointer-events: none; }
+.mp-leaving .mp-person.mp-lead .mp-ring { visibility: hidden; }
+.mp-leaving > :not(.mp-shelf) { opacity: 0; transition: opacity .29s ease; }
+.mp-leaving .mp-shelf { animation: mp-turn-away .18s .5s both; }
+
+@keyframes mp-appear { from { opacity: 0; } }
+@keyframes mp-turn-away { to { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mp-dialog[open] { animation: mp-appear .19s ease both; }
+  .mp-opening .mp-heading { animation: mp-appear .22s ease-out backwards; }
+  .mp-opening .mp-person { animation: mp-appear .33s var(--mp-lag) backwards; }
+  .mp-opening .mp-lines { animation: mp-appear .3s .36s backwards; }
+}
+
+/* A grouped, wrapping index replaces panning across an oversized full map.
+   Every tap opens the same two-way relationship links as on the large plate. */
+@media (max-width: 1050px) {
+  .mp-lines, .mp-key { display: none; }
+  .mp-chart { width: min(94vw, 790px); aspect-ratio: auto; margin: .6rem auto 1rem; }
+  .mp-set {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.15rem 0;
+    padding: .85rem 0;
+  }
+  .mp-house {
+    position: static;
+    transform: none;
+    width: 100%;
+    font-size: 1.08rem;
+  }
+  .mp-house::before, .mp-house::after { width: 9cqw; margin-inline: 1rem; }
+  .mp-atlas .mp-person { position: static; transform: none; width: 32%; white-space: normal; text-wrap: balance; }
+  .mp-atlas .mp-person .mp-ring { width: clamp(68px,14cqw,100px); }
+  .mp-atlas .mp-person .mp-name { font-size: clamp(1.07rem,4.25cqw,1.31rem); margin-top: .55rem; }
+  .mp-atlas .mp-person .mp-role { font-size: clamp(.96rem,3.7cqw,1.14rem); }
+  .mp-lower { display: block; }
+  .mp-context summary { margin-inline: auto; }
+  .mp-foot { margin-top: .55rem; justify-self: center; }
+}
+@media (max-width: 820px) {
+  .mp-atlas { padding-top: 3rem; }
+  .mp-atlas .mp-upper { inset: 12px 15px auto; }
+  .mp-heading h1 { font-size: clamp(2.05rem,9.4vw,2.86rem); }
+  .mp-flourish { display: none; }
+  .mp-foot nav a { font-size: .875rem; padding: .9em 1em; }
+  .mp-atlas .mp-dialog { max-height: 93dvh; width: 95vw; font-size: 1.06rem; }
+}
+@media (max-width: 540px) {
+  .mp-atlas .mp-person { width: 48%; }
+  .mp-atlas .mp-person .mp-ring { width: 20cqw; }
+  .mp-entry li button { gap: .4em; }
+  .mp-entry li button::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-atlas *, .mp-atlas { animation: none !important; transition: none !important; }
+}

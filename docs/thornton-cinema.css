@@ -1,0 +1,420 @@
+/* The last ember survives behind the two early decisions. */
+.jt2[data-phase="choice"]:is([data-choice="TQ1"],[data-choice="TQ2"]),
+.jt2[data-cinema="branch"] {
+  background:radial-gradient(ellipse 35% 48% at 50% 58%,#211407 0%,#0d0905 56%,#040403 100%);
+}
+.jt2[data-phase="choice"]:is([data-choice="TQ1"],[data-choice="TQ2"]) :is(.jt-rail,.jt-shade,.jt-arrow),
+.jt2[data-cinema] :is(.jt-tools,.jt-goal,.jt-top,.jt-next,.jt-choices,.jt-arrow),
+.jt2[data-cinema="branch"] :is(.jt-rail,.jt-shade,.jt-speech) {display:none!important}
+.jt2[data-phase="choice"]:is([data-choice="TQ1"],[data-choice="TQ2"]) .jt-choices {
+  top:54%;transform:translateY(-50%);bottom:auto;
+  background:transparent;box-shadow:none;border:0;
+}
+.jt2[data-phase="choice"]:is([data-choice="TQ1"],[data-choice="TQ2"]) .jt-choices h2 {
+  margin:0 auto clamp(24px,5dvh,80px);max-width:26em;text-wrap:balance;
+}
+.jt2[data-phase="choice"]:is([data-choice="TQ1"],[data-choice="TQ2"]) .jt-choices button {
+  border-color:#aa905c88;
+  background:linear-gradient(135deg,#41382c55,#201b15a8);
+  transition:border-color .16s ease-out,background-color .18s ease-out;
+}
+.jt2[data-phase="choice"]:is([data-choice="TQ1"],[data-choice="TQ2"]) .jt-choices button:is(:hover,:focus-visible) {
+  border-color:#f1cc84;background-color:#493826;
+}
+
+/* Three registered strips from the same camera. The soft outer plate fills
+   horizontal displays without cropping the chimney, street or factory gates. */
+.jt-dawn,.jt-dawn-view,.jt-dawn-view::before,.jt-dawn-view::after,.jt-dawn-matte,.jt-dawn-light {
+  position:absolute;inset:0;pointer-events:none;
+}
+.jt-dawn {
+  --factory:url("assets/novel/factory-v6.webp");
+  --light:.38;--mist:.46;
+  display:grid;isolation:isolate;z-index:15;
+  background:radial-gradient(55% 45% at center,#1a1309,#060503);
+  pointer-events:auto;overflow:hidden;cursor:pointer;
+}
+.jt-dawn[data-decision="ignore_strike"] {--light:.12;--mist:.55}
+.jt-dawn[data-decision="raise_wage"] {--light:.6;--mist:.26}
+.jt-dawn-view {
+  background:#030404;
+  animation:jt-morning .9s ease-out both;
+}
+.jt-dawn-matte,.jt-dawn-still {
+  background-image:var(--factory);background-repeat:no-repeat;
+  background-position:var(--mill-position) center;
+  background-size:301.8% 100%;
+}
+.jt-dawn-matte {
+  inset:-6%;background-size:300% auto;
+  filter:blur(16px) brightness(.45) saturate(.72);
+}
+.jt-dawn-still {
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(59.25926dvh,120vw);aspect-ratio:16/27;
+  overflow:hidden;isolation:isolate;
+}
+.jt-dawn[data-decision="ignore_strike"] .jt-dawn-still {filter:saturate(.67) brightness(.91)}
+.jt-dawn[data-decision="hire_irish"] .jt-dawn-still::after,
+.jt-dawn[data-decision="raise_wage"] .jt-dawn-still::after {
+  content:"";position:absolute;top:-3%;left:80%;width:23%;height:12%;
+  background:radial-gradient(ellipse at 32% 68%,#2e2d2a88 4%,transparent 57%),
+             radial-gradient(ellipse at 62% 38%,#635c514f,transparent 52%);
+  transform-origin:27% 95%;animation:jt-stack 3.6s ease-in-out alternate infinite;
+}
+.jt-dawn[data-decision="hire_irish"] .jt-dawn-still::after {opacity:.35}
+.jt-dawn-light {
+  background:radial-gradient(ellipse 72% 29% at 14% 40%,#ffb97278,transparent),
+             linear-gradient(150deg,#ffca7d50,transparent 59%);
+  mix-blend-mode:screen;opacity:var(--light);
+  animation:jt-first-light 1.65s ease-in-out both;
+}
+.jt-dawn-mist {
+  position:absolute;inset:58% -15% 3%;
+  background:radial-gradient(ellipse 54% 24% at 28% 36%,#bfc2bc66,transparent),
+             radial-gradient(ellipse 35% 14% at 72% 20%,#ead8c55c,transparent);
+  opacity:var(--mist);animation:jt-mist 8s ease-in-out infinite alternate;
+}
+.jt-dawn-view::after {
+  content:"";background:linear-gradient(180deg,#20354a12,transparent 50%,#100d0860 68%,#050403da 88%,#040302fa);
+}
+.jt-dawn-view::before {
+  content:"";z-index:1;opacity:0;
+  background:linear-gradient(180deg,#0d1f35ad 0%,#08111c33 38%,#080705e8 71%);
+  animation:jt-morning-blue .9s linear both;
+}
+.jt-dawn-words {
+  position:relative;place-self:end center;
+  width:min(89vw,54em);margin-bottom:max(13dvh,calc(64px + env(safe-area-inset-bottom)));
+  color:#fcf4e5;font-size:clamp(20px,min(2.2vw,3.55dvh),40px);
+  text-align:center;text-shadow:0 1px 4px #000,0 2px 20px #080603;
+  text-wrap:balance;line-height:1.44;pointer-events:none;
+}
+.jt-dawn[data-voice=narrator] .jt-dawn-words:first-child {place-self:center;width:min(85vw,34em);margin:0}
+.jt-dawn-line {
+  font:inherit;color:inherit;margin:0;animation:jt-in .28s ease both;
+}
+.jt-dawn-line[data-speaker="inner"] {font-style:italic;color:#ebd5a9}
+.jt-dawn.jt-dawn-out {animation:jt-dawn-to-black .32s ease-in both}
+@keyframes jt-morning {
+  0% {opacity:0}
+  52% {opacity:.58}
+  100% {opacity:1}
+}
+@keyframes jt-first-light {from {opacity:0}}
+@keyframes jt-morning-blue {0% {opacity:1} 57% {opacity:.62} 100% {opacity:0}}
+@keyframes jt-stack {to {transform:translate(3%,-7%) scaleX(1.1)}}
+@keyframes jt-mist {from {transform:translateX(-4%)} to {transform:translateX(8%)}}
+@keyframes jt-dawn-to-black {to {opacity:0}}
+@media(min-aspect-ratio:16/27) {
+  .jt-dawn-still {
+    mask-image:linear-gradient(to right,transparent,#000 8% 92%,transparent);
+  }
+}
+@media(max-aspect-ratio:4/5) {
+  .jt-dawn-words {font-size:clamp(18px,5vw,27px);width:88vw}
+}
+@media(max-height:500px) {
+  .jt-dawn-words {font-size:17px;line-height:1.32}
+}
+
+/* The crowd leaves in three separately timed depth bands. The foreground
+   character, steps and their shadows are siblings, never part of this dissolve. */
+.jt2 .jt-art.jt-vacant {
+  background:url("assets/novel/quiet-yard.webp") center/100% 100% no-repeat;
+  overflow:hidden;
+}
+.jt-withdraw,.jt-yard-dust {position:absolute;inset:0;pointer-events:none}
+.jt-withdraw {
+  background:url("assets/novel/yard-v6.webp") center/100% 100% no-repeat;
+  animation:jt-withdraw 1.6s cubic-bezier(.37,0,.63,1) both;
+}
+.jt-withdraw-far {
+  --sink:4px;mask-image:linear-gradient(transparent 24%,#000 33%);
+}
+.jt-withdraw-middle {
+  --sink:3px;animation-delay:.7s;animation-duration:1.5s;
+}
+.jt-withdraw-near {
+  --sink:0px;
+  animation-delay:1.5s;animation-duration:1.4s;animation-timing-function:cubic-bezier(.33,1,.68,1);
+}
+.jt-yard-dust {
+  background:radial-gradient(ellipse 25% 15% at 34% 65%,#e5cfb2,transparent),
+             radial-gradient(ellipse 47% 11% at 64% 60%,#e3c698,transparent);
+  animation:jt-yard-dust 3s 1.8s ease-in-out both;
+}
+.jt2[data-cinema="ending"] .jt-speech {cursor:pointer}
+@keyframes jt-withdraw {
+  from {opacity:1}
+  to {opacity:0;visibility:hidden;transform:translateY(var(--sink))}
+}
+@keyframes jt-yard-dust {
+  0% {opacity:0;transform:translateX(1%)}
+  52% {opacity:.22}
+  100% {opacity:0;transform:translateX(-3%)}
+}
+
+.jt-blackout {
+  position:absolute;inset:0;display:grid;place-items:center;z-index:20;
+  background:#000;animation:jt-last-light 1.1s linear both;
+}
+@keyframes jt-last-light {
+  0% {background:#0b0a0800}
+  63.636% {background:rgb(11 10 8 / .88)}
+  100% {background:#000}
+}
+.jt-closing-question {
+  width:min(83vw,21em);margin:0;text-align:center;text-wrap:balance;
+  font:700 clamp(24px,min(4.82vw,7.5dvh),62px)/1.5 Georgia,"Times New Roman",serif;
+  letter-spacing:.038em;color:#f0e9dc;text-shadow:0 0 2px #847a6824;
+}
+.jt-closing-question > span {white-space:nowrap}
+.jt-closing-question span span {animation:jt-in .24s ease-out both}
+.jt-closing-question.jt-finished {animation:jt-dawn-to-black .4s ease-in both}
+@media(prefers-reduced-motion:reduce) {
+  .jt-withdraw,.jt-yard-dust,.jt-dawn-out,.jt-finished {display:none}
+}
+
+/* Letter to the magistrates. The writing is drawn in the paper's own coordinate
+   system, keeping nib, line breaks and seal aligned on every screen. */
+.jt2[data-cinema="writing"] :is(.jt-writing,.jt-speech,.jt-strip,.jt-caption) {display:none!important}
+.jt2[data-cinema="writing"] .jt-art {filter:none}
+.jt2[data-cinema="writing"][data-written] .jt-inner {transform:none}
+.jt2[data-cinema="writing"] .jt-rail {
+  opacity:.6;animation:jt-focus-letter .7s ease-in-out both;
+}
+.jt2[data-cinema="writing"][data-written] .jt-rail {animation:jt-restore-desk .6s ease-in-out both}
+.jt-desk-cut {
+  position:absolute;inset:0;z-index:14;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 45% 61%,transparent 32%,#120d0866 95%);perspective:1400px;
+}
+.jt-stationery {
+  position:relative;width:min(88vw,73dvh,720px);aspect-ratio:5/6;
+  transform:rotate(-1.3deg);animation:jt-closeup .7s cubic-bezier(.65,0,.35,1) both;
+}
+.jt-foolscap,.jt-mail,.jt-foldover {
+  background:
+    linear-gradient(93deg,#ffeebc11 8%,#6a441710 30%,#ffeebe22 33%,transparent 35%),
+    repeating-linear-gradient(146deg,#9968270a 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse at 20% 78%,#f6e7c6,#e5cda2 63%,#ccb18b);
+}
+.jt-foolscap {
+  position:absolute;inset:0;
+  box-shadow:inset 0 0 24px #b786514a,1px 2px 1px #87633a,6px 12px 19px #180c04ac;
+  border-radius:1px 4px 2px 3px;cursor:pointer;
+}
+.jt-foolscap::before,.jt-foolscap::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+}
+.jt-foolscap::before {
+  background:repeating-linear-gradient(180deg,transparent 0 24.3%,#83551b12 24.9%,#fff8db30 25%,transparent 25.7%,transparent 50%),
+             linear-gradient(90deg,transparent 49%,#955c1f0e 50%,#fff2d725 50.3%,transparent 51%);
+}
+.jt-letter-ink,.jt-correspondence {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jt-pen {pointer-events:none;filter:drop-shadow(5px 7px 2px #36220d47)}
+.jt-mail {
+  position:absolute;inset:34% 5% 26%;opacity:0;
+  border-radius:2px;background-color:#f2dcb1;
+  box-shadow:2px 4px 14px #1d100aba,inset 0 0 2px #b48c58;
+}
+.jt-mail-front {
+  background:none;box-shadow:none;perspective:780px;pointer-events:none;
+}
+.jt-mail-front::before,.jt-mail-front::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,#e5c99d,#c2a471 80%,#b4946b);
+  clip-path:polygon(0 0,56% 64%,100% 0,100% 100%,0 100%);
+}
+.jt-mail-front::after {
+  background:linear-gradient(167deg,#e4c598 15%,#f3dfbb 52%,#dac098 81%);
+  clip-path:polygon(0 100%,46% 37%,54% 37%,100% 100%);
+}
+.jt-foldover {
+  position:absolute;inset:0;z-index:1;transform-origin:center top;
+  clip-path:polygon(0 0,100% 0,54% 58%,51% 60%,49% 60%,46% 58%);
+}
+.jt-sealing .jt-stationery {animation:jt-align-flap .2s ease-in-out both}
+.jt-sealing .jt-foolscap {animation:jt-fanfold .9s .2s ease-in-out both;cursor:auto}
+.jt-sealing .jt-foolscap::after {
+  background:linear-gradient(#dbc196 0 24%,#f0ddb9 25% 49%,#e8d2b0 50% 74%,#c9ab80 75%);
+  animation:jt-in .22s .35s ease both;
+}
+.jt-sealing .jt-mail {animation:jt-in .26s .53s ease-out both}
+.jt-sealing .jt-mail-front {animation:jt-in .2s .7s ease-out both}
+.jt-sealing .jt-foldover {animation:jt-envelope-close .23s .88s ease-out both}
+.jt-wax,.jt-spoon,.jt-drop,.jt-stamp {
+  position:absolute;top:52%;left:50%;z-index:2;aspect-ratio:1;
+  transform:translate(-50%,-50%);pointer-events:none;
+}
+.jt-wax {
+  display:grid;place-items:center;width:20%;border-radius:46% 55% 44% 51% / 51% 47% 55% 49%;
+  background:radial-gradient(ellipse at 39% 23%,#faaca3 0%,#b5372c 8%,#7e1f1f 45%,#47100c 80%);
+  box-shadow:inset -2px -3px 4px #410c09,0 2px 2px #360700cc,2px 5px 6px #5b2c1469;
+  opacity:0;
+}
+.jt-wax b {
+  display:grid;place-items:center;color:#671411;
+  font:italic 700 min(6.5vw,5.4dvh,52px)/1 "Snell Roundhand","Apple Chancery","Times New Roman",serif;
+  width:79%;height:79%;border-radius:50%;border:2px solid #5a100d;
+  background:radial-gradient(ellipse at 40% 63%,#a23026,#781512);
+  text-shadow:-1px -1px 1px #3b0604,1px 1px 1px #e6846d;
+  box-shadow:inset 1px 1px 2px #330403,1px 1px 1px #e07c68;
+}
+.jt-spoon {
+  width:19%;border-radius:60% 60% 70% 28%;z-index:3;
+  background:radial-gradient(ellipse at 40% 65%,#b74029 3%,#731715 29%,#380b07 53%,#745436 56%,#efc580 63%,#38250f 71%);
+  box-shadow:3px 8px 14px #45241066;opacity:0;
+}
+.jt-spoon::after {
+  content:"";position:absolute;left:93%;top:34%;width:350%;height:21%;border-radius:5%;
+  background:linear-gradient(#352212,#b9904f 35%,#f6d392 49%,#674729 68%,#2a1d15);
+}
+.jt-drop {
+  width:4%;background:radial-gradient(circle at 62% 63%,#f5af98,#a4281e 23%,#61120e 78%);
+  border-radius:78% 28% 66% 55%;opacity:0;
+}
+.jt-stamp {
+  width:21%;border-radius:50%;z-index:4;
+  background:radial-gradient(circle,#6f431f 33%,#3c2b13 45%,#f7db9f 53%,#a16b35 60%,#ffdc91 65%,#442910 70%);
+  box-shadow:inset 2px -4px 8px #43290b9c,0 7px 14px #3416007a;
+  opacity:0;
+}
+.jt-stamp::before,.jt-stamp::after {
+  content:"";position:absolute;left:23%;width:54%;
+  background:linear-gradient(90deg,#2e1f14,#b7843b 26%,#ffe0a0 43%,#9c6930 58%,#47311f 86%,#21140c);
+}
+.jt-stamp::before {top:-50%;height:107%;border-radius:40% 40% 50% 50% / 15% 15% 7% 7%}
+.jt-stamp::after {
+  top:-120%;left:11%;width:78%;height:117%;border-radius:47% 52% 45% 45%;
+  background:radial-gradient(ellipse at 40% 20%,#9f6134 0%,#612f1b 24%,#35180a 54%,#180903 70%);
+  box-shadow:inset 2px 0 3px #ffdaa740;
+}
+.jt-sealing .jt-spoon {animation:jt-pour .98s .96s both}
+.jt-sealing .jt-drop {animation:jt-drip .21s 1.05s ease-in both}
+.jt-sealing .jt-drop+.jt-drop {animation-delay:1.33s}
+.jt-sealing .jt-drop+.jt-drop+.jt-drop {animation-delay:1.61s}
+.jt-sealing .jt-wax {animation:jt-melt .98s 1.26s ease-out both}
+.jt-sealing .jt-wax b {animation:jt-in .04s 2.2s both}
+.jt-sealing .jt-stamp {animation:jt-imprint .44s 2s ease-in-out both}
+.jt2[data-written] .jt-stationery {animation:jt-letter-down .6s ease-in-out both}
+@keyframes jt-focus-letter {from {opacity:1}}
+@keyframes jt-restore-desk {to {opacity:1}}
+@keyframes jt-closeup {
+  from {opacity:0;transform:translateY(14%) rotateX(23deg) scale(.53)}
+  45% {opacity:1}
+  to {opacity:1;transform:rotate(-1.3deg)}
+}
+@keyframes jt-align-flap {from {transform:rotate(-1.3deg)} to {transform:translateY(-4%)}}
+@keyframes jt-fanfold {
+  0% {clip-path:inset(0);transform:none}
+  18% {clip-path:inset(24% 0 0);transform:scaleX(.97)}
+  40% {clip-path:inset(24% 0);transform:scaleX(.92)}
+  55% {clip-path:inset(46% 0 24%);transform:translateY(-26%) scaleX(.86);opacity:1}
+  92%,100% {clip-path:inset(46% 0 24%);transform:translateY(-3%) scaleX(.86);opacity:0}
+}
+@keyframes jt-envelope-close {from {transform:rotateX(179deg)} to {transform:none}}
+@keyframes jt-pour {
+  0%,100% {opacity:0;transform:translate(175%,-248%) rotate(-45deg)}
+  17%,81% {opacity:1;transform:translate(-12%,-183%) rotate(-24deg)}
+}
+@keyframes jt-drip {
+  from {opacity:1;transform:translate(-45%,-565%) rotate(-45deg) scale(.8,1.45)}
+  95% {opacity:1}
+  to {opacity:0;transform:translate(-50%,-50%) scale(1.15,.68)}
+}
+@keyframes jt-melt {
+  0% {opacity:0;transform:translate(-50%,-50%) scale(.08)}
+  7% {opacity:1;transform:translate(-50%,-50%) scale(.32)}
+  29% {opacity:1;transform:translate(-50%,-50%) scale(.5)}
+  40% {opacity:1;transform:translate(-50%,-50%) scale(.63)}
+  58% {opacity:1;transform:translate(-50%,-50%) scale(.71)}
+  94% {opacity:1;transform:translate(-50%,-50%) scale(.96,.88)}
+  100% {opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes jt-imprint {
+  0% {opacity:0;transform:translate(-50%,-235%) scale(1.24)}
+  28% {opacity:1}
+  51%,57% {opacity:1;transform:translate(-50%,-49%) scale(.96)}
+  100% {opacity:0;transform:translate(-50%,-235%) scale(1.1)}
+}
+@keyframes jt-letter-down {
+  0% {transform:translateY(-4%);opacity:1}
+  82% {opacity:1}
+  100% {transform:translateY(10%) scale(.5);opacity:0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .jt-pen,.jt-sealing .jt-foolscap {display:none}
+  .jt-sealing .jt-mail,.jt-sealing .jt-wax {opacity:1}
+}
+
+/* The first-person line is spoken aloud. Leave a clear space for the text
+   below Thornton and remove the cutout before any subsequent narration. */
+.jt2 .jt-dawn .jt-speaker {
+  left:50%;right:auto;bottom:auto;top:5dvh;translate:-50% 0;
+  width:auto;height:73dvh;max-width:95vw;object-position:top;
+  mask-image:linear-gradient(#000 65%,transparent 100%)
+}
+.jt2 .jt-dawn .jt-dawn-words {z-index:2}
+.jt2 .jt-dawn .jt-dawn-words.has-gates-avatar {
+  --avatar-size:clamp(46px,min(12vw,13dvh),92px);
+  --avatar-left:clamp(12px,1.7vw,24px);
+  --avatar-top:calc(50% - var(--avatar-size) / 2);
+  box-sizing:border-box;width:min(90vw,36em);min-height:calc(var(--avatar-size) + 26px);
+  text-align:left;text-wrap:pretty;text-shadow:0 1px 4px #000;display:flex;flex-direction:column;justify-content:center;
+  padding:.65em .85em .65em calc(var(--avatar-size) + var(--avatar-left) * 2);
+  background:linear-gradient(105deg,#0d1315ee,#281f18e6);border:1px solid var(--line);border-radius:12px;
+}
+.jt-dawn-name {
+  color:#ffe6b8;font:600 clamp(14px,1.12vw,21px)/1.3 var(--sans,sans-serif);margin-bottom:.3em;
+}
+.jt2 .jt-film-tools {
+  position:absolute;right:var(--frame);bottom:max(10px,2.2dvh,env(safe-area-inset-bottom));
+  display:flex;gap:6px;justify-content:flex-end;z-index:6
+}
+.jt2 .jt-film-tools button,.jt2 .jt-finish-writing {
+  min-height:36px;display:inline-flex;align-items:center;justify-content:center;
+  padding:.48em .8em;border:1px solid var(--line);border-radius:7px;white-space:nowrap;
+  background:#151616e8;color:#ffe7be;font:600 var(--tool)/1.25 var(--sans,sans-serif)
+}
+.jt2 .jt-film-tools .jt-film-next,.jt2 .jt-finish-writing {background:#e9ca91;color:#241a0d}
+.jt2 .jt-film-tools button:disabled {cursor:default;opacity:.5}
+.jt2 .jt-film-tools button:enabled:hover,.jt2 .jt-finish-writing:hover {border-color:#fff1ce}
+.jt2 .jt-finish-writing {position:absolute;bottom:max(12px,3dvh);right:4vw;z-index:5}
+.jt2 .jt-writer-name {
+  --avatar-size:clamp(46px,6vw,88px);--avatar-left:5px;--avatar-top:5px;
+  position:absolute;bottom:5dvh;left:3vw;z-index:4;display:flex;align-items:center;
+  min-height:calc(var(--avatar-size) + 10px);padding:0 1em 0 calc(var(--avatar-size) + 16px);
+  border-radius:4em;background:#171615df;border:1px solid var(--line);color:#ffeac5;
+  font:600 var(--tool)/1.25 var(--sans,sans-serif)
+}
+@media(max-aspect-ratio:4/5) {
+  .jt2 .jt-writer-name {left:3vw;top:2dvh;bottom:auto;width:calc(var(--avatar-size) + 8em)}
+  .jt2 .jt-finish-writing {bottom:auto;top:3dvh}
+  .jt2 .jt-dawn .jt-dawn-words.has-gates-avatar {font-size:clamp(16px,min(4.75vw,2.6dvh),24px);line-height:1.33}
+}
+@media(max-width:390px),(max-height:540px){
+  .jt2 .jt-film-tools{gap:4px}
+  .jt2 .jt-film-tools button {min-height:32px;padding:.4em .58em}
+}
+/* Keep the same mill in all three shots. The figures painted into the
+   original live below the factory doors, in the bottom third of the plate. */
+.jt2 .jt-dawn:is([data-voice="narrator"],[data-voice="inner"]) .jt-dawn-still::before {
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(transparent 38%,#090706 65%)
+}
+.jt2 .jt-dawn:is([data-voice="narrator"],[data-voice="inner"]) .jt-dawn-view::after {
+  background:linear-gradient(transparent 40%,#090706 64%,#040302)
+}
+.jt2 .jt-desk-cut .jt-speaker {left:0;right:auto;height:80dvh;max-width:34vw;object-position:left bottom}
+.jt2 .jt-desk-cut {padding-left:25vw}
+.jt2 .jt-stationery {width:min(62vw,73dvh,720px)}
+@media(max-aspect-ratio:4/5) {
+  .jt2 .jt-desk-cut {padding:21dvh 0 0}
+  .jt2 .jt-desk-cut .jt-speaker {
+    left:50%;translate:-50% 0;top:1.5dvh;height:29dvh;max-width:68vw;
+    object-position:center top;mask-image:linear-gradient(#000 70%,transparent)
+  }
+  .jt2 .jt-stationery {width:min(90vw,56dvh)}
+  .jt2 .jt-dawn .jt-speaker {top:9dvh;height:62dvh}
+}
